@@ -36,7 +36,10 @@ from diputados_doc import RE_TRANSITORIO, normalizar_ordinal  # noqa: E402
 
 RE_NUMERAL = re.compile(r"^(\d{1,2}(?:\.\d{1,2})*)\.?\s+(?=\S)")
 RE_ANEXO = re.compile(r"^(TABLA|LISTADO|ANEXO|AP[ÉE]NDICE|FIGURA)\s+([0-9IVXLA-Z]+)\.?(?:\s*\((?:Normativo|Informativo)\))?$", re.I)
-RE_CIERRE = re.compile(r"^(?:Prov[ée]ase|M[ée]xico,\s*(?:D\.?\s*F|Distrito Federal)|Ciudad de M[ée]xico,\s*a|Dado en)")
+RE_CIERRE = re.compile(r"^(?:Prov[ée]ase|M[ée]xico,\s*(?:D\.?\s*F|Distrito Federal)|Ciudad de M[ée]xico,\s*a|Dad[oa] en)")
+# Título de otra publicación del mismo ejemplar del DOF (el PDF trae la sección completa).
+RE_OTRA_PUBLICACION = re.compile(r"^(?:_{3,}\s*)?(?:NORMA Oficial Mexicana NOM-|ACUERDO por el que|DECRETO por el que|AVISO\b|RESOLUCI[ÓO]N\b)")
+RE_NUMERAL_PEGADO = re.compile(r"^(\d{1,2}(?:\.\d{1,2})*\.?)(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñ]|[A-ZÁÉÍÓÚÑ]{2})")
 RE_CABECERA_DOF = re.compile(
     r"^(?=.{0,140}$)(?=.*\bDIARIO OFICIAL\b)(?=.*\b(?:Lunes|Martes|Mi[ée]rcoles|Jueves|Viernes|S[áa]bado|Domingo)\s+\d{1,2}\s+de\s+\w+\s+de\s+\d{4}\b).*$",
     re.I)
@@ -137,7 +140,9 @@ def parrafos(renglones):
             corto = x1_p < derechos[pag_p] - 40
             en_continuacion = abs(x0 - continuacion[pagina]) <= SANGRIA_MINIMA / 2
             if not corto:
-                nuevo = not en_continuacion
+                # Sin sangría que distinga (todo al margen): el renglón anterior terminó en punto
+                # y el nuevo empieza con numeral, apéndice o título.
+                nuevo = not en_continuacion or (texto_p.rstrip().endswith(".") and bool(RE_INICIO_BLOQUE.match(texto)))
             else:
                 nuevo = (not en_continuacion or bool(RE_INICIO_BLOQUE.match(texto))
                          or texto_p.rstrip().endswith((".", ":", ";")))
@@ -247,16 +252,27 @@ def columna_de(x0, refs):
     return max([j for j, r in enumerate(refs) if r <= x0 + 6] or [0])
 
 
-def tablas(ruta, pagina_inicio):
-    """Tablas, listados y anexos que van después de los transitorios."""
+def tablas(ruta, pagina_inicio, corte=None):
+    """Tablas, listados y anexos que van después de los transitorios.
+
+    corte = (página, texto): donde empieza otra publicación del mismo PDF; de ahí en
+    adelante no se lee."""
     with pdfplumber.open(ruta) as pdf:
-        paginas = pdf.pages[pagina_inicio - 1:]
+        paginas = pdf.pages[pagina_inicio - 1:corte[0] if corte else None]
         lineas = [l for p in paginas for l in lineas_visuales(p)]
+        if corte:
+            inicio_otra = re.sub(r"^_+\s*", "", corte[1])[:30]
+            k = next((k for k, l in enumerate(lineas) if l["pagina"] == corte[0]
+                      and (re.sub(r"^_+\s*", "", l["texto"]).startswith(inicio_otra) or re.fullmatch(r"_{3,}", l["texto"]))), None)
+            if k is not None:
+                lineas = lineas[:k]
         # Celdas dibujadas de cada página (bordes de la tabla): (x0, top, x1, bottom)
         celdas_pag = {p.page_number: [c for t in p.find_tables() for c in t.cells] for p in paginas}
     bloques, actual = [], None
     for l in lineas:
         m = RE_ANEXO.match(l["texto"])
+        if m and l["negrita"] and bloques and bloques[-1]["id"] == f"{m.group(1).capitalize()} {m.group(2)}":
+            continue  # el título se repite en la página siguiente: la tabla sigue
         if m and l["negrita"]:
             actual = {"id": f"{m.group(1).capitalize()} {m.group(2)}", "lineas": [], "pagina": l["pagina"]}
             bloques.append(actual)
@@ -442,6 +458,23 @@ def cotejar_renglones(ruta, pagina_inicio, registros):
 def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     todos = parrafos(renglones_pdf(ruta))
     avisos, errores = [], []
+    corte = None
+    # "5.3Ley" -> "5.3 Ley": algunos PDF pierden el espacio después del numeral.
+    # Las rayas de separación ("_____") al inicio de un párrafo no son texto.
+    for p in todos:
+        p["texto"] = RE_NUMERAL_PEGADO.sub(r"\1 ", re.sub(r"^_{3,}\s*", "", p["texto"]))
+    todos = [p for p in todos if p["texto"]]
+    # Si el PDF trae otra publicación después del cierre de esta, se corta ahí.
+    k_cierre = next((k for k, p in enumerate(todos) if es_cierre(p["texto"])), None)
+    if k_cierre is not None:
+        k_otra = next((k for k, p in enumerate(todos) if k > k_cierre and RE_OTRA_PUBLICACION.match(p["texto"])), None)
+        if k_otra is not None:
+            if k_otra > 0 and todos[k_otra - 1]["texto"].isupper() and todos[k_otra - 1]["texto"].startswith("SECRETAR"):
+                k_otra -= 1
+            avisos.append(f"el PDF trae otra publicación desde la página {todos[k_otra]['pagina']} "
+                          f"({todos[k_otra]['texto'][:60]!r}); no se carga")
+            corte = (todos[k_otra]["pagina"], todos[k_otra]["texto"])
+            todos = todos[:k_otra]
 
     # La prosa termina donde empieza la primera tabla, listado o anexo que va DESPUÉS de los
     # transitorios (o del cierre, si no hay transitorios). Las tablas que van dentro del cuerpo
@@ -465,6 +498,10 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     if not re.match(r"^(?:NORMA Oficial|ACUERDO|DECRETO|REGLAMENTO)\b", nombre):
         junto = " ".join(p["texto"] for p in pars[:3])
         m_nom = re.search(r"\b(?:NORMA Oficial Mexicana|ACUERDO|DECRETO|REGLAMENTO)\b", junto)
+        m_mayus = re.search(r"\bNORMA OFICIAL MEXICANA NOM-", junto)
+        if not m_nom and m_mayus:
+            # Compilación de la Secretaría: el título va en mayúsculas después de un encabezado propio.
+            nombre = re.split(r"\s*\(Publicada", junto[m_mayus.start():])[0].rstrip(". ")
         if m_nom:
             nombre = re.split(r"\s+(?:Al margen un sello|NORMA OFICIAL MEXICANA\b|[A-ZÁÉÍÓÚÑ]{3,}(?: [A-ZÁÉÍÓÚÑ]{2,}){2,},)",
                               junto[m_nom.start():])[0]
@@ -587,7 +624,7 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     if k_anexo < len(todos):
         sin_clave = 0
         vistos_r = {}
-        for tb in tablas(ruta, todos[k_anexo]["pagina"]):
+        for tb in tablas(ruta, todos[k_anexo]["pagina"], corte):
             sin_clave += tb.get("sueltos", 0)
             base = f"{tb['id']} {tb['titulo']}".strip()
             if tb["clave_col"] is None:
