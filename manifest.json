@@ -1,5 +1,5 @@
 {
- "version": "v4",
+ "version": "v5",
  "fecha": "2026-12-09",
  "archivos": {
   ".github/workflows/validar.yml": {
@@ -18,19 +18,19 @@
    "lineas": 10
   },
   "CAMBIOS.md": {
-   "sha256": "4c4f2ab2c80d4754c1c5b912eae849d9d89ac58d1e1e35c02c5b6c33e3e4c306",
-   "bytes": 8773,
-   "lineas": 84
+   "sha256": "d604d4698183c856307c35e02f02bda539c9bed4ecc909dc6b9d6a16349a6ec6",
+   "bytes": 9588,
+   "lineas": 93
   },
   "README.md": {
-   "sha256": "2c41e5097cca4d795573c37498d283c66519447ada869c81367e89a289f909b0",
-   "bytes": 13553,
-   "lineas": 163
+   "sha256": "98b3d5f71f10cc314770ed963093b8f49de46edbc28917c766ef1700ba71a801",
+   "bytes": 13930,
+   "lineas": 165
   },
   "catalogo.json": {
-   "sha256": "c2109b7a770ae9f57ad746419645a3644a363a5bc0a0e59703ea52e92c2f7687",
-   "bytes": 31868,
-   "lineas": 1066
+   "sha256": "6657bfca7b40b98446f71bbb33baf830b8adc7af1e2fe13ed8bf83b7eb2f51ab",
+   "bytes": 33700,
+   "lineas": 1124
   },
   "convertidores/comun.py": {
    "sha256": "cbe23ebd9ed03129151136e46927cebd69470f99558d639348d22a97ffbc35f5",
@@ -46,6 +46,11 @@
    "sha256": "5467ca254425a7bbcb729193ed4731aa40d0daef85eb6c2ae47ee150871867ed",
    "bytes": 18881,
    "lineas": 401
+  },
+  "convertidores/dof_articulos.py": {
+   "sha256": "4b8b2bc801ad49c397f2d398e0eba7a96408be9e35de4f02dc743192cff6ef91",
+   "bytes": 6133,
+   "lineas": 128
   },
   "convertidores/dof_pdf.py": {
    "sha256": "798890c8ee752e2eec763a5b59b5f85e656ebc554664124de0583257a1c778f0",
@@ -432,6 +437,16 @@
    "bytes": 719,
    "lineas": 28
   },
+  "corpus/Reg_FSST/articulos.jsonl": {
+   "sha256": "c4b76828dd48a4a421143a2617ea5e83e96fe715585faf838ce501c16ea57191",
+   "bytes": 192741,
+   "lineas": 133
+  },
+  "corpus/Reg_FSST/ficha.json": {
+   "sha256": "65315f3d612032e66e9eaa11e4cf03f513b7c910c23a5a7212648465acc106ee",
+   "bytes": 815,
+   "lineas": 29
+  },
   "corpus/Reg_LAN/articulos.jsonl": {
    "sha256": "2534153e3b9bfd58506a456181833d5d8c33bde4e492ee91fd397bf1ed0d0828",
    "bytes": 261824,
@@ -542,6 +557,16 @@
    "bytes": 840,
    "lineas": 28
   },
+  "corpus/Reg_TTMRP/articulos.jsonl": {
+   "sha256": "071de60917ed5195397282e2aba64206706842c12122587df49f60537950f99b",
+   "bytes": 137821,
+   "lineas": 144
+  },
+  "corpus/Reg_TTMRP/ficha.json": {
+   "sha256": "604c2e69e021b5253e3b8eb842dc64bca1a052dacaca8f0bf80501d8b82b27dc",
+   "bytes": 899,
+   "lineas": 29
+  },
   "herramientas/avisos.py": {
    "sha256": "6a74bc6962e543ad671682cc8c7025f5410f9a58612b0ecedd5010f4d8bf724b",
    "bytes": 5979,
@@ -558,14 +583,14 @@
    "lineas": 263
   },
   "herramientas/control.json": {
-   "sha256": "45160a4843dcf2222bbc9b59f6a82b866cb813d1a6c35b36fbe1e3b5176c4ea2",
-   "bytes": 12462,
-   "lineas": 407
+   "sha256": "8d8ef64d1d00c7e1a2c6ca9575278105bb9731ae520d93d0d535e2d02f23e935",
+   "bytes": 13379,
+   "lineas": 437
   },
   "herramientas/fuentes.json": {
-   "sha256": "7edcdce3f065548b9825cd95fa15c8084df3237d989b51d36e077d2c2c9ba382",
-   "bytes": 8338,
-   "lineas": 76
+   "sha256": "a729329e9ebea1b0f51eb597fd07814c3458d4fb6651ad6f5af1631545067b7b",
+   "bytes": 9048,
+   "lineas": 80
   },
   "herramientas/publicar.py": {
    "sha256": "f3e38c3fc9281002eb1f6cd434b3c1cdf8a1900586c07cb74b38294e41a3852d",
@@ -593,9 +618,9 @@
    "lineas": 132
   },
   "pruebas/test_dof_pdf.py": {
-   "sha256": "b38bc4dd215d19974460aa3fee16107e4641e3e66814b5cdf0e9203014e6c9b1",
-   "bytes": 3967,
-   "lineas": 86
+   "sha256": "a4e0daea6404e7414d943f2255b21d98ba9aa6cefa22cba20a20370ca4ff8304",
+   "bytes": 5612,
+   "lineas": 114
   },
   "pruebas/test_durango.py": {
    "sha256": "ab605f06489690f27cb01a2e17dd92867c9c97d0933788ec596cd040fba2fd5e",
@@ -643,6 +668,7 @@
   "NOM-052-SEMARNAT-2005",
   "NOM-182-SSA1-2010",
   "Reg_CFF",
+  "Reg_FSST",
   "Reg_LAN",
   "Reg_LAdua",
   "Reg_LFCPrecQuim",
@@ -650,6 +676,7 @@
   "Reg_LGEEPA_MRETC",
   "Reg_LGPC",
   "Reg_LGPGIR",
-  "Reg_LGS_MCSAEPS"
+  "Reg_LGS_MCSAEPS",
+  "Reg_TTMRP"
  ]
 }

@@ -72,5 +72,9 @@
  {"clave": "NOM-002-SEMARNAT-1996", "convertidor": "dof_pdf", "archivo": "nom-002-semarnat-1996.pdf",
   "args": ["--fuente", "https://sidof.segob.gob.mx/notas/4881304", "--publicacion", "1998-06-03", "--emisor", "Diario Oficial de la Federación (SIDOF)"]},
  {"clave": "NOM-002-STPS-2010", "convertidor": "dof_pdf", "archivo": "NORMA Oficial Mexicana NOM-002-STPS-2010, Condiciones de seguridad-Prevención y protección contra incendios en los centros de trabajo.pdf",
-  "args": ["--fuente", "https://sidof.segob.gob.mx/notas/5170410", "--publicacion", "2010-12-09", "--emisor", "Diario Oficial de la Federación (SIDOF)"]}
+  "args": ["--fuente", "https://sidof.segob.gob.mx/notas/5170410", "--publicacion", "2010-12-09", "--emisor", "Diario Oficial de la Federación (SIDOF)"]},
+ {"clave": "Reg_FSST", "convertidor": "dof_articulos", "archivo": "Reglamento Federal de Seguridad y Salud en el Trabajo.pdf",
+  "args": ["--fuente", "https://sidof.segob.gob.mx/notas/5368114", "--publicacion", "2014-11-13", "--tipo", "reglamento", "--emisor", "Diario Oficial de la Federación (SIDOF)"]},
+ {"clave": "Reg_TTMRP", "convertidor": "dof_articulos", "archivo": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS.pdf",
+  "args": ["--fuente", "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88960.html", "--publicacion", "1993-04-07", "--ultima-reforma", "2012-11-20", "--tipo", "reglamento", "--emisor", "Texto vigente compilado (Orden Jurídico Nacional)"]}
 ]

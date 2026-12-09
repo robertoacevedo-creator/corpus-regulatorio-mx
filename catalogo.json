@@ -1,5 +1,5 @@
 {
- "version": "v4",
+ "version": "v5",
  "fecha": "2026-12-09",
  "normas": [
   {
@@ -839,6 +839,35 @@
    }
   },
   {
+   "clave": "Reg_FSST",
+   "nombre": "REGLAMENTO FEDERAL DE SEGURIDAD Y SALUD EN EL TRABAJO",
+   "tipo": "reglamento",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5368114",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2014-11-13",
+   "ultima_reforma_dof": "2014-11-13",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Reglamento Federal de Seguridad y Salud en el Trabajo.pdf",
+    "sha256": "cf72b854f7847a26c7be867867d634baad8df6b660482531b84411fe26be41ff",
+    "bytes": 542466
+   },
+   "convertidor": "dof_articulos",
+   "nota": "linea_fuente es el número de párrafo rearmado del PDF",
+   "conteo": {
+    "articulos": 126,
+    "renglones": 0,
+    "registros": 133,
+    "derogados": 0,
+    "transitorios": 7,
+    "decretos": 0
+   }
+  },
+  {
    "clave": "Reg_LAN",
    "nombre": "REGLAMENTO DE LA LEY DE AGUAS NACIONALES",
    "tipo": "reglamento",
@@ -1060,6 +1089,35 @@
     "derogados": 1014,
     "transitorios": 4,
     "decretos": 3
+   }
+  },
+  {
+   "clave": "Reg_TTMRP",
+   "nombre": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS",
+   "tipo": "reglamento",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Texto vigente compilado (Orden Jurídico Nacional)",
+    "url": "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88960.html",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "1993-04-07",
+   "ultima_reforma_dof": "2012-11-20",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS.pdf",
+    "sha256": "759c4d71d69fdd634f1e8a31466677f3915ab8941bfde2d51c08977572fd01a3",
+    "bytes": 260606
+   },
+   "convertidor": "dof_articulos",
+   "nota": "linea_fuente es el número de párrafo rearmado del PDF",
+   "conteo": {
+    "articulos": 140,
+    "renglones": 0,
+    "registros": 144,
+    "derogados": 0,
+    "transitorios": 4,
+    "decretos": 0
    }
   }
  ]
