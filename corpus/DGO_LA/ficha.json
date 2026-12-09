@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LA",
+ "nombre": "LEY DE AGUA PARA EL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20AGUA.docx",
+  "formato": "docx"
+ },
+ "publicacion_original_dof": "2005-07-07",
+ "ultima_reforma_dof": "2026-06-07",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "LEY DE AGUA de Durango.docx",
+  "sha256": "7d50cc1a9cd435fc8e00308e8466d38155bb8e2b7908a9f80f7250d2f1aa8795",
+  "bytes": 188152
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 263,
+  "renglones": 0,
+  "registros": 277,
+  "derogados": 0,
+  "transitorios": 14,
+  "decretos": 12
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LHM",
+ "nombre": "LEY DE HACIENDA PARA LOS MUNICIPIOS DEL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20HACIENDA%20PARA%20LOS%20MUNICIPIOS.docx",
+  "formato": "docx"
+ },
+ "publicacion_original_dof": "2006-07-20",
+ "ultima_reforma_dof": "2026-06-07",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "LEY DE HACIENDA PARA LOS MUNICIPIOS DE DURANGO.docx",
+  "sha256": "1250d9f8d20182255f2520891c0ae8da462b96fddc160ea1e4e6a47c64e0f22c",
+  "bytes": 136965
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 196,
+  "renglones": 0,
+  "registros": 203,
+  "derogados": 1,
+  "transitorios": 7,
+  "decretos": 11
+ }
+}

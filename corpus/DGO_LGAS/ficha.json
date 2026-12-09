@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LGAS",
+ "nombre": "LEY DE GESTIÓN AMBIENTAL SUSTENTABLE PARA EL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2010-06-24",
+ "ultima_reforma_dof": "2026-10-29",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Ley de Gestión Ambiental Durango.pdf",
+  "sha256": "740d77d0e037d98b58cc6f4afd5d529f0452429f4354eb685a3acea01bcb33bf",
+  "bytes": 1198848
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 190,
+  "renglones": 0,
+  "registros": 194,
+  "derogados": 3,
+  "transitorios": 4,
+  "decretos": 22
+ }
+}

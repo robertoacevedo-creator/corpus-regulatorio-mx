@@ -2,6 +2,24 @@
 
 Las entradas nuevas van arriba.
 
+## v3 (9-dic-2026)
+
+Tanda 4: leyes del Estado de Durango (Congreso del Estado, .docx y PDF). Convertidor nuevo `convertidores/congreso_durango.py`, con su prueba `pruebas/test_durango.py`.
+
+- DGO_LA (Ley de Agua para el Estado de Durango): 263 artículos, 14 transitorios y 12 decretos de reforma (0 registros derogados). Última reforma: P.O. 07-06-2026.
+- DGO_LAHOTDU (Ley de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano del Estado de Durango): 360 artículos, 9 transitorios y 2 decretos de reforma (0 registros derogados). Última reforma: P.O. 10-12-2023.
+- DGO_LGAS (Ley de Gestión Ambiental Sustentable para el Estado de Durango): 190 artículos, 4 transitorios y 22 decretos de reforma (3 registros derogados). Última reforma: P.O. 29-10-2026.
+- DGO_LHM (Ley de Hacienda para los Municipios del Estado de Durango): 196 artículos, 7 transitorios y 11 decretos de reforma (1 registros derogados). Última reforma: P.O. 07-06-2026.
+- DGO_LJA (Ley de Justicia Administrativa del Estado de Durango): 256 artículos, 3 transitorios y 2 decretos de reforma (2 registros derogados). Última reforma: P.O. 26-05-2022.
+- DGO_LPC (Ley de Protección Civil del Estado de Durango): 172 artículos, 9 transitorios y 5 decretos de reforma (0 registros derogados). Última reforma: P.O. 14-12-2025.
+- DGO_LPGIR (Ley para la Prevención y Gestión Integral de Residuos del Estado de Durango): 145 artículos, 3 transitorios y 9 decretos de reforma (0 registros derogados). Última reforma: P.O. 29-10-2026.
+
+Convertidor de Diputados: ahora acepta un "perfil" para reutilizar su lógica con otras fuentes (Durango). Con el perfil de Diputados el resultado es idéntico al de antes (se volvieron a convertir las 20 normas en .doc y salieron iguales). También reconoce "SÉXTO" como transitorio Sexto.
+
+Durango, casos del original: errata "ARTÍCULO 10.." entre el 100 y el 102 en Protección Civil (se cargó como 101, con nota); nombres de capítulo partidos en varios renglones; fechas de decreto partidas; "DICEMBRE".
+
+No se cargó la Ley de Hacienda del Estado de Durango: el original dice que fue abrogada por el Decreto 304 (P.O. 100, 14-dic-2025).
+
 ## v2 (27-nov-2026)
 
 Tanda 1: leyes y reglamentos federales de la compilación de la Cámara de Diputados (.doc).

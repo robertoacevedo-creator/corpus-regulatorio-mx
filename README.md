@@ -55,7 +55,7 @@ En el borrador, cada cita va marcada como `[[CITA norma=CLAVE id=ID]]texto liter
 | --- | --- |
 | `catalogo.json` | Índice maestro. Por cada norma: clave, nombre oficial, tipo, fuente y liga oficial, fecha de publicación y de última reforma, fecha de carga, huella del original y conteo de registros. |
 | `corpus/<clave>/articulos.jsonl` | Una línea por artículo, numeral, transitorio, preámbulo, cierre, tabla o renglón de listado. |
-| `corpus/<clave>/decretos.jsonl` | Decretos de reforma con sus transitorios (solo leyes y reglamentos de Diputados). |
+| `corpus/<clave>/decretos.jsonl` | Decretos de reforma con sus transitorios (leyes y reglamentos de Diputados y leyes de Durango). |
 | `corpus/<clave>/ficha.json` | La ficha de esa norma en el catálogo. |
 | `manifest.json` | Versión del corpus y huella SHA-256, tamaño y líneas de cada archivo publicado: corpus, catálogo, código y documentación. |
 | `CAMBIOS.md` | Historial de versiones. |
@@ -88,7 +88,7 @@ Hay un convertidor por tipo de original:
 | --- | --- |
 | `diputados_doc.py` | Leyes y reglamentos federales en .doc de la Cámara de Diputados (LeyesBiblio). |
 | `dof_pdf.py` | NOM, acuerdos y otras publicaciones del DOF en PDF (impresión de la nota del DOF desde el navegador). |
-| Congreso de Durango (pendiente) | Leyes estatales en .docx o PDF. |
+| `congreso_durango.py` | Leyes estatales del Congreso de Durango en .docx o PDF. Reutiliza el convertidor de Diputados con un perfil propio: notas de reforma en mayúsculas ("FRACCIÓN REFORMADA POR DEC. 322 P. O. 19 DE FECHA 5 DE MARZO DE 2015"), decretos separados por renglones de guiones, títulos espaciados ("T R A N S I T O R I O S") y PDF justificado con cabecera en cada página. |
 
 `herramientas/fuentes.json` dice qué convertidor usa cada norma, qué archivo lee y con qué datos. Para reconstruir todo:
 
@@ -98,7 +98,10 @@ python herramientas/cargar.py CARPETA_CON_ORIGINALES
 python herramientas/publicar.py --version vN
 python herramientas/validar.py
 python pruebas/test_diputados.py
+python pruebas/test_durango.py
 ```
+
+En las leyes de Durango la ficha dice `"ambito": "estatal"` y `"medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango"`; los campos `publicacion_original_dof` y `ultima_reforma_dof` guardan las fechas del Periódico Oficial (se conserva el nombre del campo para que todas las fichas tengan la misma forma). Si el original avisa que la ley fue abrogada, la ficha lleva `"vigencia": "abrogada"` y la nota.
 
 ### Reglas de texto
 
@@ -127,7 +130,7 @@ python pruebas/test_diputados.py
 
 - `main` está protegida: nadie sube directo, ni los administradores. Cada cambio entra como pull request y solo se integra cuando el responsable del repositorio hace el merge, después de que pase la revisión automática.
 - Cada pull request pasa la revisión automática:
-  - `pruebas/test_diputados.py`;
+  - `pruebas/test_diputados.py` y `pruebas/test_durango.py`;
   - `herramientas/validar.py`: sin registros vacíos ni repetidos, todo lo del catálogo con su texto, conteos del catálogo que cuadran, sin notas de reforma dentro del texto, huellas que cuadran y artículos de control que siguen diciendo lo mismo.
 - Cada versión aprobada sube el número (v1, v2...) y deja su línea en `CAMBIOS.md`.
 - Un vigilante semanal revisa las leyes y reglamentos federales (ver abajo). El de las leyes de Durango y el de las NOM están pendientes.
@@ -153,4 +156,6 @@ Límite: la compilación de Diputados puede ir uno o dos días detrás del DOF, 
 - Los transitorios usan ids como "Transitorio Décimo Primero". El corpus de leyes federales usa variantes ("Decimoprimero", "Décimo primero").
 - En los listados, cuando una categoría tiene dos niveles (LODOS > ACABADO DE METALES), el nivel superior solo se conserva en los renglones que van justo después de él.
 - Las figuras y diagramas solo conservan su texto.
+- Durango: cuando el original trae una errata de numeración (p. ej. "ARTÍCULO 10.." entre el 100 y el 102), el convertidor usa el número que corresponde por su lugar y deja una "Nota del corpus" en las anotaciones del artículo.
+- Durango: las notas de reforma de encabezados (capítulo, título) no se guardan, igual que en Diputados.
 - La huella de un PDF impreso desde el navegador cambia cada vez que se vuelve a imprimir (lleva fecha y autor). Para vigilar cambios en una NOM se compara el texto, no la huella del PDF.

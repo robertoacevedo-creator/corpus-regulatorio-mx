@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LAHOTDU",
+ "nombre": "LEY DE ASENTAMIENTOS HUMANOS, ORDENAMIENTO TERRITORIAL Y DESARROLLO URBANO DEL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20ASENTAMIENTOS%20HUMANOS,%20ORDENAMIENTO%20TERRITORIAL.docx",
+  "formato": "docx"
+ },
+ "publicacion_original_dof": "2022-06-02",
+ "ultima_reforma_dof": "2023-12-10",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "LEY DE ASENTAMIENTOS HUMANOS, ORDENAMIENTO TERRITORIAL DE DURANGO.docx",
+  "sha256": "03504aed42b043e13c9328f0b667722e1cfd37425a773fe12a05050de78767b6",
+  "bytes": 228504
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 360,
+  "renglones": 0,
+  "registros": 369,
+  "derogados": 0,
+  "transitorios": 9,
+  "decretos": 2
+ }
+}

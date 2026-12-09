@@ -1,6 +1,6 @@
 {
- "version": "2",
- "fecha": "2026-11-27",
+ "version": "v3",
+ "fecha": "2026-12-09",
  "normas": [
   {
    "clave": "CFF",
@@ -28,6 +28,216 @@
     "derogados": 84,
     "transitorios": 11,
     "decretos": 76
+   }
+  },
+  {
+   "clave": "DGO_LA",
+   "nombre": "LEY DE AGUA PARA EL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20AGUA.docx",
+    "formato": "docx"
+   },
+   "publicacion_original_dof": "2005-07-07",
+   "ultima_reforma_dof": "2026-06-07",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "LEY DE AGUA de Durango.docx",
+    "sha256": "7d50cc1a9cd435fc8e00308e8466d38155bb8e2b7908a9f80f7250d2f1aa8795",
+    "bytes": 188152
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 263,
+    "renglones": 0,
+    "registros": 277,
+    "derogados": 0,
+    "transitorios": 14,
+    "decretos": 12
+   }
+  },
+  {
+   "clave": "DGO_LAHOTDU",
+   "nombre": "LEY DE ASENTAMIENTOS HUMANOS, ORDENAMIENTO TERRITORIAL Y DESARROLLO URBANO DEL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20ASENTAMIENTOS%20HUMANOS,%20ORDENAMIENTO%20TERRITORIAL.docx",
+    "formato": "docx"
+   },
+   "publicacion_original_dof": "2022-06-02",
+   "ultima_reforma_dof": "2023-12-10",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "LEY DE ASENTAMIENTOS HUMANOS, ORDENAMIENTO TERRITORIAL DE DURANGO.docx",
+    "sha256": "03504aed42b043e13c9328f0b667722e1cfd37425a773fe12a05050de78767b6",
+    "bytes": 228504
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 360,
+    "renglones": 0,
+    "registros": 369,
+    "derogados": 0,
+    "transitorios": 9,
+    "decretos": 2
+   }
+  },
+  {
+   "clave": "DGO_LGAS",
+   "nombre": "LEY DE GESTIÓN AMBIENTAL SUSTENTABLE PARA EL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2010-06-24",
+   "ultima_reforma_dof": "2026-10-29",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Ley de Gestión Ambiental Durango.pdf",
+    "sha256": "740d77d0e037d98b58cc6f4afd5d529f0452429f4354eb685a3acea01bcb33bf",
+    "bytes": 1198848
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 190,
+    "renglones": 0,
+    "registros": 194,
+    "derogados": 3,
+    "transitorios": 4,
+    "decretos": 22
+   }
+  },
+  {
+   "clave": "DGO_LHM",
+   "nombre": "LEY DE HACIENDA PARA LOS MUNICIPIOS DEL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20HACIENDA%20PARA%20LOS%20MUNICIPIOS.docx",
+    "formato": "docx"
+   },
+   "publicacion_original_dof": "2006-07-20",
+   "ultima_reforma_dof": "2026-06-07",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "LEY DE HACIENDA PARA LOS MUNICIPIOS DE DURANGO.docx",
+    "sha256": "1250d9f8d20182255f2520891c0ae8da462b96fddc160ea1e4e6a47c64e0f22c",
+    "bytes": 136965
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 196,
+    "renglones": 0,
+    "registros": 203,
+    "derogados": 1,
+    "transitorios": 7,
+    "decretos": 11
+   }
+  },
+  {
+   "clave": "DGO_LJA",
+   "nombre": "LEY DE JUSTICIA ADMINISTRATIVA DEL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20JUSTICIA%20ADMINISTRATIVA.docx",
+    "formato": "docx"
+   },
+   "publicacion_original_dof": "2017-08-06",
+   "ultima_reforma_dof": "2022-05-26",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "LEY DE JUSTICIA ADMINISTRATIVA DE DURANGO.docx",
+    "sha256": "f33ea69c3642ed5644322aa2248499318685c9e51906518eb2eb4543427ec93b",
+    "bytes": 172191
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 256,
+    "renglones": 0,
+    "registros": 259,
+    "derogados": 2,
+    "transitorios": 3,
+    "decretos": 2
+   }
+  },
+  {
+   "clave": "DGO_LPC",
+   "nombre": "LEY DE PROTECCIÓN CIVIL DEL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20PROTECCION%20CIVIL.docx",
+    "formato": "docx"
+   },
+   "publicacion_original_dof": "2017-12-28",
+   "ultima_reforma_dof": "2025-12-14",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "LEY DE PROTECCION CIVIL DE DURANGO.docx",
+    "sha256": "e3d26fc01d1f187dc3b0e5dcecdb2805759355fd8e0dc813fcebba60b4f31abc",
+    "bytes": 154217
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 172,
+    "renglones": 0,
+    "registros": 181,
+    "derogados": 0,
+    "transitorios": 9,
+    "decretos": 5
+   }
+  },
+  {
+   "clave": "DGO_LPGIR",
+   "nombre": "LEY PARA LA PREVENCIÓN Y GESTIÓN INTEGRAL DE RESIDUOS DEL ESTADO DE DURANGO",
+   "tipo": "ley",
+   "ambito": "estatal",
+   "fuente": {
+    "emisor": "Congreso del Estado de Durango",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20PARA%20LA%20PREVENCION%20Y%20GESTION%20DE%20RESIDUOS.pdf",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2007-07-12",
+   "ultima_reforma_dof": "2026-10-29",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Ley para la prevención y gestión integral de residuos de Durango.pdf",
+    "sha256": "60ce3813c21e7cc8e76a0a2b2a758f477813d282df67a1f480270afbd3828766",
+    "bytes": 910476
+   },
+   "convertidor": "congreso_durango",
+   "entidad": "Durango",
+   "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+   "conteo": {
+    "articulos": 145,
+    "renglones": 0,
+    "registros": 148,
+    "derogados": 0,
+    "transitorios": 3,
+    "decretos": 9
    }
   },
   {

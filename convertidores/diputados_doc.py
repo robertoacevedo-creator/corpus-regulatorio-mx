@@ -47,7 +47,7 @@ RE_RANGO = re.compile(r"^(?:ART[ÍI]CULOS|Art[íi]culos)\s+(" + ID_ART + r")\s+(
 ORDINALES = (
     r"(?:(?:D[ÉE]CIMO|VIG[ÉE]SIMO|TRIG[ÉE]SIMO|CUADRAG[ÉE]SIMO)\s*"
     r"(?:PRIMERO|SEGUNDO|TERCERO|CUARTO|QUINTO|SEXTO|S[ÉE]PTIMO|OCTAVO|NOVENO)?"
-    r"|PRIMERO|SEGUNDO|TERCERO|CUARTO|QUINTO|SEXTO|S[ÉE]PTIMO|OCTAVO|NOVENO"
+    r"|PRIMERO|SEGUNDO|TERCERO|CUARTO|QUINTO|S[ÉE]XTO|S[ÉE]PTIMO|OCTAVO|NOVENO"
     r"|UND[ÉE]CIMO|DUOD[ÉE]CIMO|[ÚU]NICO)"
 )
 RE_TRANSITORIO = re.compile(r"^(?:ART[ÍI]CULO\s+)?(" + ORDINALES + r"(?:\s+BIS)?)" + SEP, re.I)
@@ -110,7 +110,7 @@ def normalizar_id(crudo):
 
 
 def normalizar_ordinal(texto):
-    palabras = re.sub(r"\s+", " ", texto.strip()).lower().split(" ")
+    palabras = re.sub(r"\s+", " ", texto.strip()).lower().replace("séxto", "sexto").split(" ")
     return " ".join(p.capitalize() for p in palabras)
 
 
@@ -124,12 +124,8 @@ def numero_de(id_):  # "58-1" -> 58
     return int(m.group()) if m else None
 
 
-def convertir(ruta, clave, fuente, tipo_norma):
-    crudas = comun.doc_a_texto(ruta)
-    lineas = [(i + 1, comun.limpiar_linea(t)) for i, t in enumerate(crudas)]
-    no_vacias = [(n, t) for n, t in lineas if t]
-    avisos, errores = [], []
-
+def cabecera_diputados(no_vacias):
+    """Nombre, publicación original y última reforma del encabezado de Diputados."""
     nombre = no_vacias[0][1]
     ultima_reforma = None
     publicacion = None
@@ -138,10 +134,45 @@ def convertir(ruta, clave, fuente, tipo_norma):
             ultima_reforma = comun.fecha_dof_a_iso(t)
         if publicacion is None and "Diario Oficial de la Federación" in t and "publicad" in t.lower():
             publicacion = comun.fecha_larga_a_iso(t)
+    return nombre, publicacion, ultima_reforma
+
+
+def inicio_decretos_diputados(no_vacias):
+    """Índice de la línea que abre la sección de decretos (esa línea no se guarda)."""
+    return next((k for k, (_, t) in enumerate(no_vacias) if RE_SECCION_DECRETOS.match(t)), len(no_vacias))
+
+
+# Un "perfil" adapta este convertidor a otra fuente con la misma estructura
+# (artículos, transitorios, decretos de reforma): Congreso de Durango, PDF del DOF...
+PERFIL_DIPUTADOS = {
+    "cabecera": cabecera_diputados,
+    "inicio_decretos": inicio_decretos_diputados,
+    "es_anotacion": None,          # None = es_anotacion de este módulo
+    "fechas": comun.fechas_dof,    # fechas de las anotaciones -> ultima_reforma_articulo
+    "re_cierre_extra": None,       # otras frases que cierran el texto original
+    "fecha_decreto": None,         # fecha del decreto sacada de su título, si no hay "Publicado en..."
+    "linea_ignorada": None,        # separadores que no son texto (p. ej. "-----")
+    "ficha": {},                   # campos de la ficha que cambian (emisor, ámbito...)
+}
+
+
+def convertir(ruta, clave, fuente, tipo_norma, crudas=None, perfil=None):
+    perfil = {**PERFIL_DIPUTADOS, **(perfil or {})}
+    RE_ARTICULO = perfil.get("re_articulo") or globals()["RE_ARTICULO"]  # noqa: N806
+    anotacion = perfil["es_anotacion"] or es_anotacion
+    re_cierre_extra = perfil["re_cierre_extra"]
+    ignorada = perfil["linea_ignorada"] or (lambda t: False)
+    if crudas is None:
+        crudas = comun.doc_a_texto(ruta)
+    lineas = [(i + 1, comun.limpiar_linea(t)) for i, t in enumerate(crudas)]
+    no_vacias = [(n, t) for n, t in lineas if t and not ignorada(comun.limpiar_linea(t))]
+    avisos, errores = [], []
+
+    nombre, publicacion, ultima_reforma = perfil["cabecera"](no_vacias)
     if not ultima_reforma:
         ultima_reforma = publicacion  # sin reformas: vale la publicación original
 
-    inicio_decretos = next((k for k, (_, t) in enumerate(no_vacias) if RE_SECCION_DECRETOS.match(t)), len(no_vacias))
+    inicio_decretos = perfil["inicio_decretos"](no_vacias)
     cuerpo, seccion_decretos = no_vacias[:inicio_decretos], no_vacias[inicio_decretos + 1:]
 
     articulos = []
@@ -171,7 +202,7 @@ def convertir(ruta, clave, fuente, tipo_norma):
             if actual and not cerrado and actual["anotaciones"]:
                 actual["anotaciones"][-1] += " " + t
             continue
-        previa_fue_nota = es_anotacion(t)
+        previa_fue_nota = anotacion(t)
         if previa_fue_nota:
             if actual and not cerrado:
                 actual["anotaciones"].append(t)
@@ -234,7 +265,7 @@ def convertir(ruta, clave, fuente, tipo_norma):
             continue
 
         # Transitorios de la publicación original
-        if RE_CIERRE.match(t):
+        if RE_CIERRE.match(t) or (re_cierre_extra and re_cierre_extra.match(t)):
             cerrar()
             cerrado = True
             continue
@@ -265,7 +296,7 @@ def convertir(ruta, clave, fuente, tipo_norma):
         if RE_DEROGADO.match(primera.strip()) and all(
                 re.search(r"(?i)derogad|\bDOF\b|^[\d,\s.\-]+", r.strip()) for r in resto_l):
             a["estado"] = "derogado"
-        fechas = [f for nota in a["anotaciones"] for f in comun.fechas_dof(nota)]
+        fechas = [f for nota in a["anotaciones"] for f in perfil["fechas"](nota)]
         a["ultima_reforma_articulo"] = max(fechas) if fechas else None
         a["ultima_reforma_ley"] = ultima_reforma
 
@@ -295,6 +326,8 @@ def convertir(ruta, clave, fuente, tipo_norma):
         if j < len(seccion_decretos) and seccion_decretos[j][1].lower().startswith("publicad"):
             fecha = comun.fecha_larga_a_iso(seccion_decretos[j][1])
             j += 1
+        if fecha is None and perfil["fecha_decreto"]:
+            fecha = perfil["fecha_decreto"](titulo)
         texto = []
         while j < len(seccion_decretos) and not es_inicio(j):
             texto.append(seccion_decretos[j][1])
@@ -341,6 +374,8 @@ def convertir(ruta, clave, fuente, tipo_norma):
         "original": {"archivo": original.name, "sha256": comun.sha256_archivo(original), "bytes": original.stat().st_size},
         "convertidor": "diputados_doc",
     }
+    for k, v in perfil["ficha"].items():
+        ficha[k] = v(ficha, decretos) if callable(v) else v
     return articulos, decretos, ficha, avisos, errores
 
 
