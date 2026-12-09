@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LPC",
+ "nombre": "LEY DE PROTECCIÓN CIVIL DEL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20PROTECCION%20CIVIL.docx",
+  "formato": "docx"
+ },
+ "publicacion_original_dof": "2017-12-28",
+ "ultima_reforma_dof": "2025-12-14",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "LEY DE PROTECCION CIVIL DE DURANGO.docx",
+  "sha256": "e3d26fc01d1f187dc3b0e5dcecdb2805759355fd8e0dc813fcebba60b4f31abc",
+  "bytes": 154217
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 172,
+  "renglones": 0,
+  "registros": 181,
+  "derogados": 0,
+  "transitorios": 9,
+  "decretos": 5
+ }
+}

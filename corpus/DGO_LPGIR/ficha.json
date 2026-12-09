@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LPGIR",
+ "nombre": "LEY PARA LA PREVENCIÓN Y GESTIÓN INTEGRAL DE RESIDUOS DEL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20PARA%20LA%20PREVENCION%20Y%20GESTION%20DE%20RESIDUOS.pdf",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2007-07-12",
+ "ultima_reforma_dof": "2026-10-29",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Ley para la prevención y gestión integral de residuos de Durango.pdf",
+  "sha256": "60ce3813c21e7cc8e76a0a2b2a758f477813d282df67a1f480270afbd3828766",
+  "bytes": 910476
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 145,
+  "renglones": 0,
+  "registros": 148,
+  "derogados": 0,
+  "transitorios": 3,
+  "decretos": 9
+ }
+}

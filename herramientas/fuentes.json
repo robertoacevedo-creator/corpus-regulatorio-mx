@@ -40,5 +40,19 @@
  {"clave": "Reg_LGPC", "convertidor": "diputados_doc", "archivo": "Reg_LGPC_091215.doc",
   "args": ["--fuente", "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGPC_091215.doc", "--tipo", "reglamento"]},
  {"clave": "Reg_LGS_MCSAEPS", "convertidor": "diputados_doc", "archivo": "Reg_LGS_MCSAEPS_281204.doc",
-  "args": ["--fuente", "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGS_MCSAEPS_281204.doc", "--tipo", "reglamento"]}
+  "args": ["--fuente", "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LGS_MCSAEPS_281204.doc", "--tipo", "reglamento"]},
+ {"clave": "DGO_LA", "convertidor": "congreso_durango", "archivo": "LEY DE AGUA de Durango.docx",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20AGUA.docx", "--tipo", "ley"]},
+ {"clave": "DGO_LAHOTDU", "convertidor": "congreso_durango", "archivo": "LEY DE ASENTAMIENTOS HUMANOS, ORDENAMIENTO TERRITORIAL DE DURANGO.docx",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20ASENTAMIENTOS%20HUMANOS,%20ORDENAMIENTO%20TERRITORIAL.docx", "--tipo", "ley"]},
+ {"clave": "DGO_LGAS", "convertidor": "congreso_durango", "archivo": "Ley de Gestión Ambiental Durango.pdf",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20GESTION%20AMBIENTAL.pdf", "--tipo", "ley"]},
+ {"clave": "DGO_LHM", "convertidor": "congreso_durango", "archivo": "LEY DE HACIENDA PARA LOS MUNICIPIOS DE DURANGO.docx",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20HACIENDA%20PARA%20LOS%20MUNICIPIOS.docx", "--tipo", "ley"]},
+ {"clave": "DGO_LJA", "convertidor": "congreso_durango", "archivo": "LEY DE JUSTICIA ADMINISTRATIVA DE DURANGO.docx",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20JUSTICIA%20ADMINISTRATIVA.docx", "--tipo", "ley"]},
+ {"clave": "DGO_LPC", "convertidor": "congreso_durango", "archivo": "LEY DE PROTECCION CIVIL DE DURANGO.docx",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20PROTECCION%20CIVIL.docx", "--tipo", "ley"]},
+ {"clave": "DGO_LPGIR", "convertidor": "congreso_durango", "archivo": "Ley para la prevención y gestión integral de residuos de Durango.pdf",
+  "args": ["--fuente", "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20PARA%20LA%20PREVENCION%20Y%20GESTION%20DE%20RESIDUOS.pdf", "--tipo", "ley"]}
 ]

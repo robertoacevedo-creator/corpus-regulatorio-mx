@@ -1,0 +1,30 @@
+{
+ "clave": "DGO_LJA",
+ "nombre": "LEY DE JUSTICIA ADMINISTRATIVA DEL ESTADO DE DURANGO",
+ "tipo": "ley",
+ "ambito": "estatal",
+ "fuente": {
+  "emisor": "Congreso del Estado de Durango",
+  "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY%20DE%20JUSTICIA%20ADMINISTRATIVA.docx",
+  "formato": "docx"
+ },
+ "publicacion_original_dof": "2017-08-06",
+ "ultima_reforma_dof": "2022-05-26",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "LEY DE JUSTICIA ADMINISTRATIVA DE DURANGO.docx",
+  "sha256": "f33ea69c3642ed5644322aa2248499318685c9e51906518eb2eb4543427ec93b",
+  "bytes": 172191
+ },
+ "convertidor": "congreso_durango",
+ "entidad": "Durango",
+ "medio_oficial": "Periódico Oficial del Gobierno del Estado de Durango",
+ "conteo": {
+  "articulos": 256,
+  "renglones": 0,
+  "registros": 259,
+  "derogados": 2,
+  "transitorios": 3,
+  "decretos": 2
+ }
+}

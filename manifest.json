@@ -1,11 +1,11 @@
 {
- "version": "2",
- "fecha": "2026-11-27",
+ "version": "v3",
+ "fecha": "2026-12-09",
  "archivos": {
   ".github/workflows/validar.yml": {
-   "sha256": "6503879b99d6e4b9c7c0a08c7a1269b16f7032a8e7b69147addf0dea2a2105de",
-   "bytes": 718,
-   "lineas": 24
+   "sha256": "fd7c4571699ee5fe208dca2fdc967078fd82860005df17653eda064a2153dbb1",
+   "bytes": 843,
+   "lineas": 26
   },
   ".github/workflows/vigilante.yml": {
    "sha256": "074358a62a9ecabd393670ff55f9ed0c82e1f4a5f49445d12bf68f732b047497",
@@ -18,29 +18,34 @@
    "lineas": 10
   },
   "CAMBIOS.md": {
-   "sha256": "3ac6e426b0b95b6bdf621b5fe559eb1d07c54235865ee46cb73b1feace8b8258",
-   "bytes": 4522,
-   "lineas": 48
+   "sha256": "5c52d8a3bb41f7e6b1abadd83ba850b3f8fe91bebde52539083fdf109e607750",
+   "bytes": 6694,
+   "lineas": 66
   },
   "README.md": {
-   "sha256": "7223d1f53b12ab980d6eee6541fb7f34be472396348d48c2f9388a632b1d48ab",
-   "bytes": 11781,
-   "lineas": 156
+   "sha256": "39b6745aa939148aac7bcff424c5bb25208edbc15e414107b36102e14c027a44",
+   "bytes": 12937,
+   "lineas": 161
   },
   "catalogo.json": {
-   "sha256": "1643f8952f80f1025034a2f641d3ad33bd0fd3eed9dc4a917f9ecf00cf2b1ab4",
-   "bytes": 16752,
-   "lineas": 595
+   "sha256": "659a46b32b27be1fe7ef5032170de7d58eaff5d53da752c959ccbec6e701e7f6",
+   "bytes": 23398,
+   "lineas": 805
   },
   "convertidores/comun.py": {
    "sha256": "cbe23ebd9ed03129151136e46927cebd69470f99558d639348d22a97ffbc35f5",
    "bytes": 4195,
    "lineas": 120
   },
+  "convertidores/congreso_durango.py": {
+   "sha256": "626b1411c19b4eb143ac47193155fdc6811ece744f970008d9340628e58b8e06",
+   "bytes": 12587,
+   "lineas": 275
+  },
   "convertidores/diputados_doc.py": {
-   "sha256": "da516582e8118e0a1e25e832aee6f66e46d5cba72b0a88675ff9116a22551eac",
-   "bytes": 16980,
-   "lineas": 366
+   "sha256": "5467ca254425a7bbcb729193ed4731aa40d0daef85eb6c2ae47ee150871867ed",
+   "bytes": 18881,
+   "lineas": 401
   },
   "convertidores/dof_pdf.py": {
    "sha256": "7798b850875475fa2ca01f13499fb602fc1795763f6da0f7715dea3768c57259",
@@ -61,6 +66,111 @@
    "sha256": "93beca1aa53fad48ef4e5e3411313636d5ed7c556309e3c15b6798571c8f2d58",
    "bytes": 686,
    "lineas": 28
+  },
+  "corpus/DGO_LA/articulos.jsonl": {
+   "sha256": "42335dc3e77de85bea7335229fef1ba2c03f747162c9d74c611ee3e74af153a7",
+   "bytes": 302733,
+   "lineas": 277
+  },
+  "corpus/DGO_LA/decretos.jsonl": {
+   "sha256": "b20dc69269abb90d9f30d8a209a87cf4fe5d96d12b9bd90c3689d9ca13f8ec15",
+   "bytes": 12879,
+   "lineas": 12
+  },
+  "corpus/DGO_LA/ficha.json": {
+   "sha256": "d6ea8720c9f5b61e5983640fbc1f29e104d0ae54d3e7244f57adb02f8aa63ba7",
+   "bytes": 818,
+   "lineas": 30
+  },
+  "corpus/DGO_LAHOTDU/articulos.jsonl": {
+   "sha256": "eab4444cbf059022f2b22c1a47fe778b1ee23c37d02924bb708a15f13d42eae8",
+   "bytes": 436741,
+   "lineas": 369
+  },
+  "corpus/DGO_LAHOTDU/decretos.jsonl": {
+   "sha256": "c8c81f5f935195544ce62d7b31799f8d6bb22d3a83f818f03dbeb07ffbcd39cb",
+   "bytes": 2091,
+   "lineas": 2
+  },
+  "corpus/DGO_LAHOTDU/ficha.json": {
+   "sha256": "bf007fa7dfdc4dd87cda7ac9018019d8c372c893fac4c841cceb767aa8fee037",
+   "bytes": 972,
+   "lineas": 30
+  },
+  "corpus/DGO_LGAS/articulos.jsonl": {
+   "sha256": "33daef9259bec3811757bf655767bf70cb2ad95d580dc9e89d913f6e75e083eb",
+   "bytes": 242329,
+   "lineas": 194
+  },
+  "corpus/DGO_LGAS/decretos.jsonl": {
+   "sha256": "7b532b0c089d484de887fa599337d0c80d0a4c9d7b97b97f3216ff9da2829f72",
+   "bytes": 29078,
+   "lineas": 22
+  },
+  "corpus/DGO_LGAS/ficha.json": {
+   "sha256": "d832bc2a01aed17b4038f856f4da7cce1c8dfdafce24b8091b5662c408d2fa99",
+   "bytes": 869,
+   "lineas": 30
+  },
+  "corpus/DGO_LHM/articulos.jsonl": {
+   "sha256": "5abbdcf0d4888c274bf6eb0407017e019903ca794e3685df4aa0e591e3d4cffa",
+   "bytes": 176946,
+   "lineas": 203
+  },
+  "corpus/DGO_LHM/decretos.jsonl": {
+   "sha256": "8c89cb987bb201953133d17221150ed34a3562df139d0a90d7adc152b241b0d0",
+   "bytes": 14235,
+   "lineas": 11
+  },
+  "corpus/DGO_LHM/ficha.json": {
+   "sha256": "5bae231fae44c981efa3f7d3763ad01b7b82ed37888ee4dd57b125112222b9b6",
+   "bytes": 892,
+   "lineas": 30
+  },
+  "corpus/DGO_LJA/articulos.jsonl": {
+   "sha256": "2ec910fed3456fa374abdcb829ac7a85b9653b1f9ea53d9bfe4116f93fcc4232",
+   "bytes": 253058,
+   "lineas": 259
+  },
+  "corpus/DGO_LJA/decretos.jsonl": {
+   "sha256": "ec1d7c14c639a4f31c5db4b0692c9f92cdb5bca11e326fe4593319a7aec262cb",
+   "bytes": 5163,
+   "lineas": 2
+  },
+  "corpus/DGO_LJA/ficha.json": {
+   "sha256": "7b3715e4a45b5198e7662062d092a317e693beb09f2cd8563acc725e93d4d551",
+   "bytes": 872,
+   "lineas": 30
+  },
+  "corpus/DGO_LPC/articulos.jsonl": {
+   "sha256": "1e102ffca83e604410007c354389e63f9c4c7cdd3e2f5b57f2b5ab59a5ba145b",
+   "bytes": 182929,
+   "lineas": 181
+  },
+  "corpus/DGO_LPC/decretos.jsonl": {
+   "sha256": "97f738b17a19b8feabbc3cda34097f7a6a34fa9e751d46716b7f2ba90159258a",
+   "bytes": 5299,
+   "lineas": 5
+  },
+  "corpus/DGO_LPC/ficha.json": {
+   "sha256": "c558ac6330b6955f37385841d8807549db775d356c0d6b215a001ae6d2a95deb",
+   "bytes": 852,
+   "lineas": 30
+  },
+  "corpus/DGO_LPGIR/articulos.jsonl": {
+   "sha256": "4994f9f6ee961f45a3ec58790879c8f9413c60eb6689bb1b72ecde5c073e1544",
+   "bytes": 193476,
+   "lineas": 148
+  },
+  "corpus/DGO_LPGIR/decretos.jsonl": {
+   "sha256": "e08267ccf847608973473fb56331d091479b77b610e8448509146f7f95e55794",
+   "bytes": 12250,
+   "lineas": 9
+  },
+  "corpus/DGO_LPGIR/ficha.json": {
+   "sha256": "b6d32c12357aaab2805448b2aa689627280b3715a6044080edaadcb486a06548",
+   "bytes": 943,
+   "lineas": 30
   },
   "corpus/LAN/articulos.jsonl": {
    "sha256": "ec2864648710495ba38a6e192e15f672e5f5b9c6ab69301e2ee30a431a7d508c",
@@ -358,14 +468,14 @@
    "lineas": 263
   },
   "herramientas/control.json": {
-   "sha256": "04fc3a16c3e53bca9219696227a2a91f98840322d39adc5ba31b1fb4aa33c5a3",
-   "bytes": 7810,
-   "lineas": 247
+   "sha256": "6db53ae7261eca6212d026d31e1d76b1942a9a05d531cd7d9f213a238c0c9378",
+   "bytes": 9852,
+   "lineas": 317
   },
   "herramientas/fuentes.json": {
-   "sha256": "b05e1b75aac6ef1619d7d85f9e9ab6c9529b8ac9af339e29c0e64e82801cd60b",
-   "bytes": 4055,
-   "lineas": 44
+   "sha256": "b79478d6d1aa1e9f2717fdd23ddd1e581cc2191053bed1563d748592e936c18c",
+   "bytes": 5901,
+   "lineas": 58
   },
   "herramientas/publicar.py": {
    "sha256": "f3e38c3fc9281002eb1f6cd434b3c1cdf8a1900586c07cb74b38294e41a3852d",
@@ -392,6 +502,11 @@
    "bytes": 5946,
    "lineas": 132
   },
+  "pruebas/test_durango.py": {
+   "sha256": "ab605f06489690f27cb01a2e17dd92867c9c97d0933788ec596cd040fba2fd5e",
+   "bytes": 3865,
+   "lineas": 84
+  },
   "pruebas/test_vigilante.py": {
    "sha256": "51a679938a73cd51b468dc5111845dbe1099d48bf9275bf30d1abb593572eee0",
    "bytes": 5291,
@@ -405,6 +520,13 @@
  },
  "normas": [
   "CFF",
+  "DGO_LA",
+  "DGO_LAHOTDU",
+  "DGO_LGAS",
+  "DGO_LHM",
+  "DGO_LJA",
+  "DGO_LPC",
+  "DGO_LPGIR",
   "LAN",
   "LAdua",
   "LCE",
