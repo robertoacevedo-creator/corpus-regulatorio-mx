@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-047-SSA1-2011",
+ "nombre": "NORMA Oficial Mexicana NOM-047-SSA1-2011, Salud ambiental-Indices biológicos de exposición para el personal ocupacionalmente expuesto a sustancias químicas.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5249877",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2012-06-06",
+ "ultima_reforma_dof": "2012-06-06",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "NOM 047 SSA1 2011.pdf",
+  "sha256": "0a4c1b329794135872a0425d83f3fb51cf2833bd5900089f69dd617bdf410b71",
+  "bytes": 205742
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 176,
+  "renglones": 0,
+  "registros": 180,
+  "derogados": 0,
+  "transitorios": 0,
+  "decretos": 0
+ }
+}

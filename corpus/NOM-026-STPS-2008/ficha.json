@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-026-STPS-2008",
+ "nombre": "NORMA Oficial Mexicana NOM-026-STPS-2008, Colores y señales de seguridad e higiene, e identificación de riesgos por fluidos conducidos en tuberías.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5070081",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2008-11-25",
+ "ultima_reforma_dof": "2008-11-25",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Nom 026 stps 2008.pdf",
+  "sha256": "06803d1e335c6f513061f3b54501361c06f50437264ae215270116bac6b48af0",
+  "bytes": 708311
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 91,
+  "renglones": 0,
+  "registros": 102,
+  "derogados": 0,
+  "transitorios": 3,
+  "decretos": 0
+ }
+}

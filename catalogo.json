@@ -1,5 +1,5 @@
 {
- "version": "v3",
+ "version": "v4",
  "fecha": "2026-12-09",
  "normas": [
   {
@@ -521,6 +521,238 @@
    }
   },
   {
+   "clave": "NOM-002-SEMARNAT-1996",
+   "nombre": "NORMA Oficial Mexicana NOM-002-ECOL-1996, Que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a los sistemas de alcantarillado urbano o municipal.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/4881304",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "1998-06-03",
+   "ultima_reforma_dof": "1998-06-03",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "nom-002-semarnat-1996.pdf",
+    "sha256": "3c77c6f8c8666a2621205a9023db9455d46b844319949d3b330534a8c2da5085",
+    "bytes": 171243
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 73,
+    "renglones": 0,
+    "registros": 79,
+    "derogados": 0,
+    "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-002-STPS-2010",
+   "nombre": "NORMA Oficial Mexicana NOM-002-STPS-2010, Condiciones de seguridad-Prevención y protección contra incendios en los centros de trabajo.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5170410",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2010-12-09",
+   "ultima_reforma_dof": "2010-12-09",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "NORMA Oficial Mexicana NOM-002-STPS-2010, Condiciones de seguridad-Prevención y protección contra incendios en los centros de trabajo.pdf",
+    "sha256": "8677aa27d76f5856b5f51dea70fd5f994400fc868f70feeae667e14b0cb65aa8",
+    "bytes": 573356
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 134,
+    "renglones": 0,
+    "registros": 141,
+    "derogados": 0,
+    "transitorios": 4,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-003-SEGOB-2011",
+   "nombre": "NORMA Oficial Mexicana NOM-003-SEGOB-2011, Señales y avisos para protección civil.- Colores, formas y símbolos a utilizar.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5226545",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2011-12-23",
+   "ultima_reforma_dof": "2011-12-23",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Nom 003 segob 2011.pdf",
+    "sha256": "7bc2c0feb7f0aa16bcf760be64be412655c44d39b48eff68a00a4bc981054de8",
+    "bytes": 752543
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 81,
+    "renglones": 0,
+    "registros": 87,
+    "derogados": 0,
+    "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-005-STPS-1998",
+   "nombre": "NORMA Oficial Mexicana NOM-005-STPS-1998, Relativa a las condiciones de seguridad e higiene en los centros de trabajo para el manejo, transporte y almacenamiento de sustancias químicas peligrosas.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/4943543",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "1999-02-02",
+   "ultima_reforma_dof": "1999-02-02",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Nom 005 stps 1998.pdf",
+    "sha256": "0b7b3e2eaa3bd590efae36b873952231c6559b6ae06ad7f537aa187f58b2ffcb",
+    "bytes": 199240
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 72,
+    "renglones": 0,
+    "registros": 79,
+    "derogados": 0,
+    "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-010-STPS-2014",
+   "nombre": "NORMA Oficial Mexicana NOM-010-STPS-2014, Agentes químicos contaminantes del ambiente laboral-Reconocimiento, evaluación y control.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5349298",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2014-04-28",
+   "ultima_reforma_dof": "2014-04-28",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "NOM 010 STPS 2014.pdf",
+    "sha256": "68ad577dda107bb5e7c3bda346a42844347ba6f68db1a2371a714ebbeb1760ce",
+    "bytes": 821866
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 206,
+    "renglones": 0,
+    "registros": 217,
+    "derogados": 0,
+    "transitorios": 6,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-020-STPS-2011",
+   "nombre": "NORMA Oficial Mexicana NOM-020-STPS-2011, Recipientes sujetos a presión, recipientes criogénicos y generadores de vapor o calderas - Funcionamiento - Condiciones de Seguridad.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5229908",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2011-12-27",
+   "ultima_reforma_dof": "2011-12-27",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Nom 020 stps 2011.pdf",
+    "sha256": "d00e5bf2db2da9ffb55b3dc04862df1d836ef01332df3c107d87f436af9a7a03",
+    "bytes": 2196066
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 156,
+    "renglones": 0,
+    "registros": 167,
+    "derogados": 0,
+    "transitorios": 5,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-026-STPS-2008",
+   "nombre": "NORMA Oficial Mexicana NOM-026-STPS-2008, Colores y señales de seguridad e higiene, e identificación de riesgos por fluidos conducidos en tuberías.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5070081",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2008-11-25",
+   "ultima_reforma_dof": "2008-11-25",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Nom 026 stps 2008.pdf",
+    "sha256": "06803d1e335c6f513061f3b54501361c06f50437264ae215270116bac6b48af0",
+    "bytes": 708311
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 91,
+    "renglones": 0,
+    "registros": 102,
+    "derogados": 0,
+    "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-047-SSA1-2011",
+   "nombre": "NORMA Oficial Mexicana NOM-047-SSA1-2011, Salud ambiental-Indices biológicos de exposición para el personal ocupacionalmente expuesto a sustancias químicas.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5249877",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2012-06-06",
+   "ultima_reforma_dof": "2012-06-06",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "NOM 047 SSA1 2011.pdf",
+    "sha256": "0a4c1b329794135872a0425d83f3fb51cf2833bd5900089f69dd617bdf410b71",
+    "bytes": 205742
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 176,
+    "renglones": 0,
+    "registros": 180,
+    "derogados": 0,
+    "transitorios": 0,
+    "decretos": 0
+   }
+  },
+  {
    "clave": "NOM-052-SEMARNAT-2005",
    "nombre": "NORMA Oficial Mexicana NOM-052-SEMARNAT-2005, Que establece las características, el procedimiento de identificación, clasificación y los listados de los residuos peligrosos.",
    "tipo": "nom",
@@ -546,6 +778,35 @@
     "registros": 796,
     "derogados": 0,
     "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-182-SSA1-2010",
+   "nombre": "NORMA Oficial Mexicana NOM-182-SSA1-2010, Etiquetado de nutrientes vegetales.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5186986",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2011-04-21",
+   "ultima_reforma_dof": "2011-04-21",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "NORMA Oficial Mexicana NOM-182-SSA1-2010, Etiquetado de nutrientes vegetales.pdf",
+    "sha256": "d828a2dfb2a56eef082f3c025b4cb975468a5c409a15a2dc20ee6741e8aeec1d",
+    "bytes": 120594
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 106,
+    "renglones": 0,
+    "registros": 109,
+    "derogados": 0,
+    "transitorios": 0,
     "decretos": 0
    }
   },

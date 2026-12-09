@@ -2,6 +2,24 @@
 
 Las entradas nuevas van arriba.
 
+## v4 (9-dic-2026)
+
+Tanda 3a: nueve NOM federales en PDF (DOF). Se cargan con `convertidores/dof_pdf.py`, que se ajustó para leerlas; prueba nueva `pruebas/test_dof_pdf.py`.
+
+- NOM-003-SEGOB-2011 (Señales y avisos para protección civil; desde nov-2024 se llama NOM-003-SSPC-2011): 81 numerales y apéndices, 3 transitorios. DOF 23-12-2011.
+- NOM-005-STPS-1998 (Manejo, transporte y almacenamiento de sustancias químicas peligrosas): 72 numerales y apéndices, 3 transitorios. DOF 02-02-1999.
+- NOM-010-STPS-2014 (Agentes químicos contaminantes del ambiente laboral): 206 numerales y apéndices, 6 transitorios. DOF 28-04-2014.
+- NOM-020-STPS-2011 (Recipientes sujetos a presión, criogénicos y calderas): 156 numerales y apéndices, 5 transitorios. DOF 27-12-2011.
+- NOM-026-STPS-2008 (Colores y señales de seguridad e higiene, fluidos en tuberías): 91 numerales y apéndices, 3 transitorios. DOF 25-11-2008.
+- NOM-047-SSA1-2011 (Índices biológicos de exposición): 176 numerales y apéndices; su vigencia está en el numeral 14 (no tiene transitorios). DOF 06-06-2012.
+- NOM-182-SSA1-2010 (Etiquetado de nutrientes vegetales): 106 numerales; su vigencia está en el numeral 8.1 (no tiene transitorios). DOF 21-04-2011.
+- NOM-002-SEMARNAT-1996 (descargas de aguas residuales a alcantarillado; el texto publicado dice NOM-002-ECOL-1996): 73 numerales y apéndices, 3 transitorios. DOF 03-06-1998.
+- NOM-002-STPS-2010 (Prevención y protección contra incendios): 134 numerales y apéndices, 4 transitorios. DOF 09-12-2010.
+
+Convertidor del DOF: quita las cabeceras de página de la edición impresa; arma párrafos con sangría de primera línea o francesa, midiendo los márgenes página por página (sirve para la impresión web, donde cambian); reconoce el índice aunque no tenga título; guarda apéndices y guías de referencia como registros propios. La NOM-052 sale idéntica a la de v1.
+
+Pendiente (tanda 3b): NOM-001-SEMARNAT-2021 y NOM-018-STPS-2015 (los PDF traen el menú del sitio), NOM-002-SCT, NOM-054, NOM-161, listados, acuerdos y reglamentos en PDF.
+
 ## v3 (9-dic-2026)
 
 Tanda 4: leyes del Estado de Durango (Congreso del Estado, .docx y PDF). Convertidor nuevo `convertidores/congreso_durango.py`, con su prueba `pruebas/test_durango.py`.

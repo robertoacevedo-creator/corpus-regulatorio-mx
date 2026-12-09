@@ -37,6 +37,15 @@ from diputados_doc import RE_TRANSITORIO, normalizar_ordinal  # noqa: E402
 RE_NUMERAL = re.compile(r"^(\d{1,2}(?:\.\d{1,2})*)\.?\s+(?=\S)")
 RE_ANEXO = re.compile(r"^(TABLA|LISTADO|ANEXO|AP[ÉE]NDICE|FIGURA)\s+([0-9IVXLA-Z]+)\.?(?:\s*\((?:Normativo|Informativo)\))?$", re.I)
 RE_CIERRE = re.compile(r"^(?:Prov[ée]ase|M[ée]xico,\s*(?:D\.?\s*F|Distrito Federal)|Ciudad de M[ée]xico,\s*a|Dado en)")
+RE_CABECERA_DOF = re.compile(
+    r"^(?=.{0,140}$)(?=.*\bDIARIO OFICIAL\b)(?=.*\b(?:Lunes|Martes|Mi[ée]rcoles|Jueves|Viernes|S[áa]bado|Domingo)\s+\d{1,2}\s+de\s+\w+\s+de\s+\d{4}\b).*$",
+    re.I)
+TITULOS_TRANSITORIOS = ("TRANSITORIOS", "TRANSITORIO", "ARTÍCULOS TRANSITORIOS", "TRANSITORIOS:", "T R A N S I T O R I O S")
+RE_APENDICE = re.compile(r"^(?:(?:AP[ÉE]NDICE|ANEXO|GU[ÍI]A DE REFERENCIA)(?:\s+(?:NORMATIVO|INFORMATIVO))?(?:\s+[0-9IVXLA-Z]{1,5}\b)?"
+                         r"|(?:Ap[ée]ndice|Anexo|Gu[íi]a de [Rr]eferencia|Gu[íi]a)(?:\s+(?:[Nn]ormativo|[Ii]nformativo))?"
+                         r"\s+\"?[0-9IVXLA-Z]{1,5}\"?(?=\s+[A-ZÁÉÍÓÚ(\"]|\s*$))")
+RE_INICIO_BLOQUE = re.compile(r"^(?:\d{1,2}(?:\.\d{1,2})*\.?\s+[A-ZÁÉÍÓÚÑ]|AP[ÉE]NDICE\b|GU[ÍI]A DE REFERENCIA|(?:Ap[ée]ndice|Anexo|Gu[íi]a de [Rr]eferencia|Gu[íi]a)\s+[0-9IVXLA-Z]{1,5}(?:\s+[A-ZÁÉÍÓÚ(\"]|\s*$)|TRANSITORIOS?$|[ÍI]NDICE$|CONTENIDO$)")
+RE_GUIA = re.compile(r"^(GU[ÍI]A DE REFERENCIA|AP[ÉE]NDICE INFORMATIVO)\b(.*)$")
 SANGRIA_MINIMA = 8  # puntos de diferencia entre renglón con sangría y sin ella
 
 
@@ -54,6 +63,28 @@ def resolver_cid(texto):
     return texto.replace("(cid:0)", '"')
 
 
+def id_apendice(ma, registros):
+    """'APÉNDICE NORMATIVO A' -> 'Apéndice Normativo A'; si se repite, lleva el número de orden."""
+    palabras = re.sub(r"\s+", " ", ma.group(0).replace('"', "")).strip(" .:-").split(" ")
+    id_ap = " ".join(w if re.fullmatch(r"[0-9IVXLA-Z]{1,5}", w) and k == len(palabras) - 1
+                     else (w.capitalize() if k == 0 else w.lower())
+                     for k, w in enumerate(palabras)).replace("Apendice", "Apéndice").replace("Guia", "Guía")
+    if any(r["id"] == id_ap for r in registros):
+        id_ap = f"{id_ap} ({sum(r['tipo'] == 'anexo' for r in registros) + 1})"
+    return id_ap
+
+
+def es_cierre(t):
+    return bool(RE_CIERRE.match(t) or re.match(r"^Sufragio Efectivo", t))
+
+
+def es_cabecera_dof(texto):
+    """Cabecera de página de la edición impresa del DOF, p. ej.
+    "(Primera Sección) DIARIO OFICIAL Martes 2 de febrero de 1999" o
+    "Martes 2 de febrero de 1999 DIARIO OFICIAL (Primera Sección) 3"."""
+    return bool(RE_CABECERA_DOF.match(texto))
+
+
 def renglones_pdf(ruta):
     """Devuelve [(pagina, x0, texto)] de todo el PDF."""
     salida = []
@@ -61,31 +92,69 @@ def renglones_pdf(ruta):
         for num, pagina in enumerate(pdf.pages, 1):
             for r in pagina.extract_text_lines():
                 texto = comun.limpiar_linea(resolver_cid(r["text"]))
-                if texto:
-                    salida.append((num, r["x0"], texto))
+                if texto and not es_cabecera_dof(texto):
+                    salida.append((num, r["x0"], texto, r["x1"]))
     return salida
 
 
 def margen_izquierdo(renglones):
     """El margen de los renglones de continuación es el x0 más frecuente y menor."""
     conteo = {}
-    for _, x0, _ in renglones:
+    for _, x0, *_ in renglones:
         conteo[round(x0)] = conteo.get(round(x0), 0) + 1
     frecuentes = sorted(conteo, key=lambda x: -conteo[x])[:3]
     return min(frecuentes)
 
 
 def parrafos(renglones):
-    margen = margen_izquierdo(renglones)
+    """Rearma los párrafos. Sirve para las dos maneras de sangrar del DOF:
+
+    - sangría de primera línea (el párrafo empieza más adentro y sigue en el margen);
+    - sangría francesa (el numeral va en el margen y los renglones siguientes más adentro).
+
+    Por página se mide dónde caen los renglones que siguen a un renglón lleno (la
+    "continuación"). Un renglón empieza párrafo si no cae en la continuación, o si el
+    anterior quedó corto (no llegó al margen derecho) y además terminó en punto o el
+    nuevo empieza con un numeral, apéndice o título.
+    """
+    por_pagina = {}
+    for r in renglones:
+        por_pagina.setdefault(r[0], []).append(r)
+    derechos = {pg: margen_derecho(rs) for pg, rs in por_pagina.items()}
+    continuacion = {}
+    for pg, rs in por_pagina.items():
+        conteo = {}
+        for a, b in zip(rs, rs[1:]):
+            if a[3] >= derechos[pg] - 40:
+                conteo[round(b[1])] = conteo.get(round(b[1]), 0) + 1
+        continuacion[pg] = max(conteo, key=lambda x: conteo[x]) if conteo else margen_izquierdo(rs)
     salida = []
-    for pagina, x0, texto in renglones:
-        if salida and x0 < margen + SANGRIA_MINIMA / 2:
-            previo = salida[-1]
-            union = "" if previo["texto"].endswith("-") else " "
-            previo["texto"] += union + texto
-        else:
+    previo = None
+    for pagina, x0, texto, x1 in renglones:
+        nuevo = True
+        if salida and previo is not None:
+            pag_p, x0_p, texto_p, x1_p = previo
+            corto = x1_p < derechos[pag_p] - 40
+            en_continuacion = abs(x0 - continuacion[pagina]) <= SANGRIA_MINIMA / 2
+            if not corto:
+                nuevo = not en_continuacion
+            else:
+                nuevo = (not en_continuacion or bool(RE_INICIO_BLOQUE.match(texto))
+                         or texto_p.rstrip().endswith((".", ":", ";")))
+        if nuevo:
             salida.append({"pagina": pagina, "texto": texto})
+        else:
+            p_ = salida[-1]
+            union = "" if p_["texto"].endswith("-") and not p_["texto"].endswith(" -") else " "
+            p_["texto"] += union + texto
+        previo = (pagina, x0, texto, x1)
     return salida
+
+
+def margen_derecho(renglones):
+    """Margen derecho de la página: el x1 que solo superan unos pocos renglones (percentil 90)."""
+    xs = sorted(r[-1] for r in renglones)
+    return xs[int(len(xs) * 0.9)] if xs else 0
 
 
 def es_siguiente(previo, nuevo):
@@ -118,6 +187,8 @@ def lineas_visuales(pagina):
     for g in grupos:
         g.sort(key=lambda c: c["x0"])
         negritas = sum("Bold" in c["fontname"] for c in g) / len(g)
+        if es_cabecera_dof(texto_de(g)):
+            continue
         salida.append({"top": g[0]["top"], "chars": g, "negrita": negritas > 0.5,
                        "pagina": pagina.page_number, "texto": texto_de(g)})
     return salida
@@ -372,8 +443,13 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     todos = parrafos(renglones_pdf(ruta))
     avisos, errores = [], []
 
-    # La prosa termina donde empieza la primera tabla, listado o anexo
-    k_anexo = next((k for k, p in enumerate(todos) if RE_ANEXO.match(p["texto"])), len(todos))
+    # La prosa termina donde empieza la primera tabla, listado o anexo que va DESPUÉS de los
+    # transitorios (o del cierre, si no hay transitorios). Las tablas que van dentro del cuerpo
+    # se quedan como texto del numeral donde aparecen.
+    k_trans = max((k for k, p in enumerate(todos) if p["texto"] in TITULOS_TRANSITORIOS), default=None)
+    if k_trans is None:
+        k_trans = next((k for k, p in enumerate(todos) if es_cierre(p["texto"])), len(todos))
+    k_anexo = next((k for k, p in enumerate(todos) if k > k_trans and RE_ANEXO.match(p["texto"])), len(todos))
     pars = todos[:k_anexo]
 
     # Nombre: los párrafos antes de "Al margen un sello..."
@@ -384,6 +460,14 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     elif k_margen > 1:
         nombre = " ".join(p["texto"] for p in pars[:k_margen])
     nombre = re.split(r"\s+Al margen un sello", nombre)[0]
+    # En la edición impresa del DOF la dependencia ("SECRETARIA DEL TRABAJO...") va antes del
+    # título, a veces en otro párrafo; la impresión de dof.gob.mx empieza con "DOF: 06/06/2012".
+    if not re.match(r"^(?:NORMA Oficial|ACUERDO|DECRETO|REGLAMENTO)\b", nombre):
+        junto = " ".join(p["texto"] for p in pars[:3])
+        m_nom = re.search(r"\b(?:NORMA Oficial Mexicana|ACUERDO|DECRETO|REGLAMENTO)\b", junto)
+        if m_nom:
+            nombre = re.split(r"\s+(?:Al margen un sello|NORMA OFICIAL MEXICANA\b|[A-ZÁÉÍÓÚÑ]{3,}(?: [A-ZÁÉÍÓÚÑ]{2,}){2,},)",
+                              junto[m_nom.start():])[0]
 
     # Fin del preámbulo: el título de la norma en mayúsculas ("NORMA OFICIAL MEXICANA NOM-...")
     k_titulo = next((k for k, p in enumerate(pars) if k > 0 and re.match(r"^(NORMA OFICIAL MEXICANA|ACUERDO|LINEAMIENTOS|REGLAS)\b", p["texto"]) and p["texto"].isupper()), None)
@@ -396,16 +480,34 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
                   "partes": partes_pre, "pagina": pars[0]["pagina"]}]
 
     # El cuerpo empieza en el "1." que va después del índice (si lo hay)
-    k_indice = next((k for k, p in enumerate(pars) if k > k_titulo and p["texto"].upper() in ("INDICE", "ÍNDICE", "CONTENIDO")), None)
+    k_indice = next((k for k, p in enumerate(pars) if k > k_titulo and re.match(r"^(?:INDICE|ÍNDICE|CONTENIDO|Índice)\b", p["texto"])), None)
     if k_indice is not None:
         primero = next(k for k in range(k_indice + 1, len(pars)) if RE_NUMERAL.match(pars[k]["texto"]))
         titulo_1 = pars[primero]["texto"]
         inicio = next((k for k in range(primero + 1, len(pars)) if pars[k]["texto"] == titulo_1 or pars[k]["texto"].startswith(titulo_1 + " ")), None)
         if inicio is None:
+            # El índice y el cuerpo escriben distinto el título ("1 OBJETIVO" / "1. Objetivo"):
+            # el cuerpo empieza en el siguiente numeral 1 después del del índice.
+            inicio = next((k for k in range(primero + 1, len(pars))
+                           if RE_NUMERAL.match(pars[k]["texto"]) and RE_NUMERAL.match(pars[k]["texto"]).group(1) == "1"), None)
+            if inicio is not None:
+                avisos.append(f"el índice y el cuerpo no coinciden en el título del numeral 1; el cuerpo empieza en {pars[inicio]['texto'][:50]!r}")
+        if inicio is None:
             raise SystemExit(f"ERROR: no encontré el inicio del cuerpo ({titulo_1!r} después del índice)")
         fin_prefacio = k_indice
     else:
-        inicio = next(k for k in range(k_titulo + 1, len(pars)) if RE_NUMERAL.match(pars[k]["texto"]) and RE_NUMERAL.match(pars[k]["texto"]).group(1) == "1")
+        unos = [k for k in range(k_titulo + 1, len(pars))
+                if RE_NUMERAL.match(pars[k]["texto"]) and RE_NUMERAL.match(pars[k]["texto"]).group(1) == "1"]
+        inicio = unos[0]
+        # Índice sin título "ÍNDICE": su "1." va seguido de "2."; el del cuerpo, de texto.
+        sig = pars[inicio + 1]["texto"] if inicio + 1 < len(pars) else ""
+        m_sig = RE_NUMERAL.match(sig)
+        if len(unos) > 1 and m_sig and m_sig.group(1) == "2":
+            cuerpo = next((k for k in unos[1:] if not (RE_NUMERAL.match(pars[k + 1]["texto"] if k + 1 < len(pars) else "")
+                                                       and RE_NUMERAL.match(pars[k + 1]["texto"]).group(1) == "2")), None)
+            if cuerpo is not None:
+                avisos.append(f"índice sin título: el cuerpo empieza en el párrafo {cuerpo} ({pars[cuerpo]['texto'][:40]!r})")
+                inicio = cuerpo
         fin_prefacio = inicio
     # Título y prefacio (participantes). El índice no se guarda: solo repite los encabezados.
     registros.append({"id": "Prefacio", "tipo": "preambulo", "ubicacion": "Prefacio",
@@ -415,12 +517,30 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
     capitulos = {}
     en_transitorios = False
     cierre = None
+    en_apendice = False
     for p in pars[inicio:]:
         t = p["texto"]
-        if not en_transitorios and t in ("TRANSITORIOS", "TRANSITORIO", "ARTÍCULOS TRANSITORIOS"):
+        if cierre is None and not en_transitorios and es_cierre(t):
+            cierre = {"id": "Cierre", "tipo": "cierre", "ubicacion": "Cierre", "partes": [], "pagina": p["pagina"]}
+            registros.append(cierre)
+        if not en_transitorios and cierre is None and t in TITULOS_TRANSITORIOS:
             en_transitorios = True
             continue
-        if not en_transitorios:
+        if not en_transitorios and cierre is None:
+            # Apéndices, anexos y guías dentro del cuerpo (antes de los transitorios)
+            ma = RE_APENDICE.match(t)
+            if ma and len(t) < 600:
+                registros.append({"id": id_apendice(ma, registros), "tipo": "anexo", "ubicacion": "Apéndices y guías",
+                                  "partes": [t], "pagina": p["pagina"]})
+                en_apendice = True
+                continue
+            m = RE_NUMERAL.match(t)
+            if en_apendice and m:
+                nuevo = [int(x) for x in m.group(1).split(".")]
+                if not (len(nuevo) == 1 and previo and nuevo[0] == previo[0] + 1):
+                    registros[-1]["partes"].append(t)
+                    continue
+                en_apendice = False
             m = RE_NUMERAL.match(t)
             if m:
                 nuevo = [int(x) for x in m.group(1).split(".")]
@@ -434,11 +554,23 @@ def convertir(ruta, clave, fuente, publicacion, tipo_norma, emisor):
                     continue
             registros[-1]["partes"].append(t)
             continue
-        if cierre is None and RE_CIERRE.match(t):
+        if cierre is None and es_cierre(t):
             cierre = {"id": "Cierre", "tipo": "cierre", "ubicacion": "Cierre", "partes": [], "pagina": p["pagina"]}
             registros.append(cierre)
         if cierre is not None:
-            cierre["partes"].append(t)
+            mg = RE_GUIA.match(t)
+            ma = RE_APENDICE.match(t)
+            if mg and not (ma and re.search(r"\s[0-9IVXLA-Z]{1,5}$", ma.group(0))):
+                n = sum(r["id"].startswith("Guía de referencia") for r in registros) + 1
+                registros.append({"id": f"Guía de referencia {n}", "tipo": "anexo",
+                                  "ubicacion": "Guías de referencia (no obligatorias)",
+                                  "partes": [t], "pagina": p["pagina"]})
+                continue
+            if ma and len(t) < 600:
+                registros.append({"id": id_apendice(ma, registros), "tipo": "anexo", "ubicacion": "Apéndices y guías",
+                                  "partes": [t], "pagina": p["pagina"]})
+                continue
+            registros[-1]["partes"].append(t)
             continue
         m = RE_TRANSITORIO.match(t)
         if m:

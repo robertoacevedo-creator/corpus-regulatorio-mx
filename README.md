@@ -87,7 +87,7 @@ Hay un convertidor por tipo de original:
 | Convertidor | Originales |
 | --- | --- |
 | `diputados_doc.py` | Leyes y reglamentos federales en .doc de la Cámara de Diputados (LeyesBiblio). |
-| `dof_pdf.py` | NOM, acuerdos y otras publicaciones del DOF en PDF (impresión de la nota del DOF desde el navegador). |
+| `dof_pdf.py` | NOM, acuerdos y otras publicaciones del DOF en PDF: impresión de la nota desde el navegador o la edición impresa del DOF. Reconoce índice (con o sin título), numerales con sangría de primera línea o francesa, transitorios, cierre, y apéndices o guías de referencia. |
 | `congreso_durango.py` | Leyes estatales del Congreso de Durango en .docx o PDF. Reutiliza el convertidor de Diputados con un perfil propio: notas de reforma en mayúsculas ("FRACCIÓN REFORMADA POR DEC. 322 P. O. 19 DE FECHA 5 DE MARZO DE 2015"), decretos separados por renglones de guiones, títulos espaciados ("T R A N S I T O R I O S") y PDF justificado con cabecera en cada página. |
 
 `herramientas/fuentes.json` dice qué convertidor usa cada norma, qué archivo lee y con qué datos. Para reconstruir todo:
@@ -124,13 +124,15 @@ En las leyes de Durango la ficha dice `"ambito": "estatal"` y `"medio_oficial": 
 - El convertidor de Diputados termina con error si alguna línea del original, después del primer artículo, no queda en un registro, en sus anotaciones, en un encabezado o en una firma.
 - El convertidor del DOF termina con error si el contenido de algún renglón de listado no cuadra con un segundo armado hecho celda por celda (`extract_tables` de pdfplumber). El cotejo compara las letras de cada renglón sin importar su orden: detecta letras de más, de menos o en el renglón equivocado, pero no palabras cambiadas de lugar dentro del mismo renglón.
 - En la NOM-052, todas las palabras del PDF están en algún registro, salvo el índice, que no se guarda porque solo repite los encabezados.
+- En las demás NOM (tanda 3) se guardan los numerales, transitorios, cierre y apéndices o guías. Las tablas que vienen dentro de un numeral o de un apéndice quedan como texto corrido: las columnas pueden salir intercaladas. Para citar una tabla así, conviene revisar el PDF original.
+- Las cabeceras de página de la edición impresa del DOF ("Martes 2 de febrero de 1999 DIARIO OFICIAL...") se quitan del texto.
 - El lector de ids de artículo se probó contra los 932 artículos del corpus de leyes federales: coinciden todos (`1`, `14 Bis`, `20 Bis 1`, `58-1`...).
 
 ## Cómo se mantiene al día
 
 - `main` está protegida: nadie sube directo, ni los administradores. Cada cambio entra como pull request y solo se integra cuando el responsable del repositorio hace el merge, después de que pase la revisión automática.
 - Cada pull request pasa la revisión automática:
-  - `pruebas/test_diputados.py` y `pruebas/test_durango.py`;
+  - `pruebas/test_diputados.py`, `pruebas/test_durango.py` y `pruebas/test_dof_pdf.py`;
   - `herramientas/validar.py`: sin registros vacíos ni repetidos, todo lo del catálogo con su texto, conteos del catálogo que cuadran, sin notas de reforma dentro del texto, huellas que cuadran y artículos de control que siguen diciendo lo mismo.
 - Cada versión aprobada sube el número (v1, v2...) y deja su línea en `CAMBIOS.md`.
 - Un vigilante semanal revisa las leyes y reglamentos federales (ver abajo). El de las leyes de Durango y el de las NOM están pendientes.

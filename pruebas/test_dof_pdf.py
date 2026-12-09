@@ -1,0 +1,86 @@
+"""Prueba de las piezas del convertidor del DOF que no necesitan un PDF.
+
+    python pruebas/test_dof_pdf.py
+
+Cubre los casos de la tanda 3: cabeceras de la edición impresa del DOF, párrafos
+con sangría de primera línea y con sangría francesa, apéndices y guías con sus
+variantes de escritura, y el cierre "Sufragio Efectivo".
+"""
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "convertidores"))
+import dof_pdf as d  # noqa: E402
+
+fallas = []
+
+
+def revisa(nombre, obtenido, esperado):
+    if obtenido != esperado:
+        fallas.append(f"{nombre}: se esperaba {esperado!r} y salió {obtenido!r}")
+
+
+# Cabeceras de página de la edición impresa
+revisa("cabecera par", d.es_cabecera_dof("(Primera Sección) DIARIO OFICIAL Martes 2 de febrero de 1999"), True)
+revisa("cabecera non", d.es_cabecera_dof("Martes 2 de febrero de 1999 DIARIO OFICIAL (Primera Sección) 3"), True)
+revisa("texto que cita el DOF", d.es_cabecera_dof(
+    "publicada en el DIARIO OFICIAL de la Federación el martes 2 de febrero de 1999, que establece las "
+    "condiciones de seguridad e higiene para el manejo de sustancias químicas peligrosas en los centros"), False)
+
+# Sangría de primera línea: el párrafo empieza más adentro y sigue en el margen
+R = 500  # margen derecho
+primera = [
+    (1, 90, "5.1 Primer párrafo que llega hasta el margen derecho de la página y", R),
+    (1, 70, "sigue aquí en el margen izquierdo hasta el final del renglón completo", R),
+    (1, 70, "y termina corto.", 200),
+    (1, 90, "5.2 Segundo párrafo, también largo, que llega al margen derecho y luego", R),
+    (1, 70, "termina.", 150),
+]
+revisa("sangría de primera línea", [p["texto"][:3] for p in d.parrafos(primera)], ["5.1", "5.2"])
+
+# Sangría francesa: el numeral va en el margen y lo demás más adentro
+francesa = [
+    (1, 70, "6.1 Numeral en el margen con texto que llega hasta el margen derecho y", R),
+    (1, 95, "continúa con sangría francesa hasta llegar al margen derecho otra vez", R),
+    (1, 95, "y termina corto.", 220),
+    (1, 70, "6.2 Siguiente numeral que también es largo y llega al margen derecho y", R),
+    (1, 95, "termina.", 150),
+]
+revisa("sangría francesa", [p["texto"][:3] for p in d.parrafos(francesa)], ["6.1", "6.2"])
+
+# Renglón corto sin punto: sigue el párrafo; con numeral: empieza otro
+corto = [
+    (1, 70, "7.1 Texto que llega al margen derecho de la página para medir bien el", R),
+    (1, 70, "margen y luego queda corto sin punto", 300),
+    (1, 70, "porque el renglón siguiente sigue la frase.", 300),
+    (1, 70, "7.2 Nuevo numeral.", 200),
+]
+revisa("renglón corto", [p["texto"][:3] for p in d.parrafos(corto)], ["7.1", "7.2"])
+
+# Apéndices y guías: lo que sí es encabezado y lo que solo lo menciona
+for texto, esperado in [
+    ("APÉNDICE NORMATIVO A", "Apéndice normativo A"),
+    ("GUÍA DE REFERENCIA I", "Guía de referencia I"),
+    ('Apéndice Normativo "A" Tabla 1', "Apéndice normativo A"),
+    ("Guía de referencia II Recomendaciones", "Guía de referencia II"),
+    ("ANEXO 1", "Anexo 1"),
+]:
+    m = d.RE_APENDICE.match(texto)
+    revisa(f"apéndice {texto!r}", d.id_apendice(m, []) if m else None, esperado)
+for texto in ["Apéndice I de esta Norma", "Anexo 2 del presente Acuerdo", "Guía para el patrón"]:
+    revisa(f"mención {texto!r}", bool(d.RE_APENDICE.match(texto)), False)
+
+# El mismo apéndice dos veces lleva número de orden
+m = d.RE_APENDICE.match("APÉNDICE A")
+revisa("apéndice repetido", d.id_apendice(m, [{"id": "Apéndice A", "tipo": "anexo"}]), "Apéndice A (2)")
+
+# Cierres
+revisa("cierre Sufragio", d.es_cierre("Sufragio Efectivo. No Reelección."), True)
+revisa("cierre México", d.es_cierre("México, D.F., a 6 de enero de 2011.- El Comisionado"), True)
+revisa("no es cierre", d.es_cierre("Mexicano el que se publique"), False)
+
+if fallas:
+    print("\n".join(fallas))
+    sys.exit(1)
+print("OK: convertidor del DOF")

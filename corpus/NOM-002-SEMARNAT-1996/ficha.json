@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-002-SEMARNAT-1996",
+ "nombre": "NORMA Oficial Mexicana NOM-002-ECOL-1996, Que establece los límites máximos permisibles de contaminantes en las descargas de aguas residuales a los sistemas de alcantarillado urbano o municipal.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/4881304",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "1998-06-03",
+ "ultima_reforma_dof": "1998-06-03",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "nom-002-semarnat-1996.pdf",
+  "sha256": "3c77c6f8c8666a2621205a9023db9455d46b844319949d3b330534a8c2da5085",
+  "bytes": 171243
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 73,
+  "renglones": 0,
+  "registros": 79,
+  "derogados": 0,
+  "transitorios": 3,
+  "decretos": 0
+ }
+}
