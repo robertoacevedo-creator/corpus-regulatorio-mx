@@ -81,6 +81,23 @@ revisa("cierre Sufragio", d.es_cierre("Sufragio Efectivo. No Reelección."), Tru
 revisa("cierre México", d.es_cierre("México, D.F., a 6 de enero de 2011.- El Comisionado"), True)
 revisa("no es cierre", d.es_cierre("Mexicano el que se publique"), False)
 
+# Sin sangría: renglón lleno que termina en punto y numeral nuevo al margen
+plano = [
+    (1, 24, "7. SANCIONES", 115),
+    (1, 24, "El incumplimiento a las disposiciones de esta norma será sancionado conforme", R),
+    (1, 24, "a la Ley y demás ordenamientos jurídicos aplicables, de acuerdo con lo que", R),
+    (1, 24, "disponga la autoridad competente y su reglamento en la materia que aplique.", R - 30),
+    (1, 24, "8. BIBLIOGRAFÍA", 131),
+]
+revisa("sin sangría", [p["texto"][:2] for p in d.parrafos(plano)], ["7.", "8."])
+
+# Numeral pegado al texto y otra publicación en el mismo PDF
+revisa("numeral pegado", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "5.3Ley"), "5.3 Ley")
+revisa("numeral pegado mayúsculas", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "4.DEFINICIONES"), "4. DEFINICIONES")
+revisa("numeral con espacio", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "4.1 Incompatibilidad"), "4.1 Incompatibilidad")
+revisa("otra publicación", bool(d.RE_OTRA_PUBLICACION.match("______ NORMA Oficial Mexicana NOM-162-SEMARNAT-2012, Que")), True)
+revisa("no es otra publicación", bool(d.RE_OTRA_PUBLICACION.match("Norma Oficial Mexicana NOM-052 citada")), False)
+
 # Reglamentos por artículos (dof_articulos): renglón lleno sigue; artículo, fracción o
 # inciso empiezan párrafo; nombre de capítulo partido en dos renglones centrados se une.
 reglamento = [

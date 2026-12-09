@@ -1,5 +1,5 @@
 {
- "version": "v5",
+ "version": "v6",
  "fecha": "2026-12-09",
  "normas": [
   {
@@ -599,9 +599,9 @@
    "convertidor": "dof_pdf",
    "nota": "linea_fuente es el número de página del PDF",
    "conteo": {
-    "articulos": 81,
+    "articulos": 84,
     "renglones": 0,
-    "registros": 87,
+    "registros": 90,
     "derogados": 0,
     "transitorios": 3,
     "decretos": 0
@@ -778,6 +778,64 @@
     "registros": 796,
     "derogados": 0,
     "transitorios": 3,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-054-SEMARNAT-1993",
+   "nombre": "NORMA OFICIAL MEXICANA NOM-054-SEMARNAT-1993, QUE ESTABLECE EL PROCEDIMIENTO PARA DETERMINAR LA INCOMPATIBILIDAD ENTRE DOS O MAS RESIDUOS CONSIDERADOS COMO PELIGROSOS POR LA NORMA OFICIAL MEXICANA NOM-052-ECOL-1993",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "SEMARNAT (texto con la nomenclatura actualizada; publicación original en el DOF)",
+    "url": "https://sidof.segob.gob.mx/notas/4795538",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "1993-10-22",
+   "ultima_reforma_dof": "1993-10-22",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Norma Oficial Mexicana NOM-054-SEMARNAT-1993.pdf",
+    "sha256": "baed13f4b92a26d3dbf3ffbe5966b4ad7543829b876df2e31790269445d9b749",
+    "bytes": 245456
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 30,
+    "renglones": 0,
+    "registros": 38,
+    "derogados": 0,
+    "transitorios": 0,
+    "decretos": 0
+   }
+  },
+  {
+   "clave": "NOM-161-SEMARNAT-2011",
+   "nombre": "NORMA Oficial Mexicana NOM-161-SEMARNAT-2011, Que establece los criterios para clasificar a losResiduos deManejo Especialy determinar cuáles están sujetos aPlandeManejo; el listado de los mismos, el procedimiento para la inclusión o exclusión a dicho listado; así como los elementos y procedimientos para la formulación de los planes de manejo.",
+   "tipo": "nom",
+   "ambito": "federal",
+   "fuente": {
+    "emisor": "Diario Oficial de la Federación (SIDOF)",
+    "url": "https://sidof.segob.gob.mx/notas/5286505",
+    "formato": "pdf"
+   },
+   "publicacion_original_dof": "2013-02-01",
+   "ultima_reforma_dof": "2013-02-01",
+   "fecha_carga": "2026-12-09",
+   "original": {
+    "archivo": "Nom 161 semarnat 2011.pdf",
+    "sha256": "8dd9116aa582b390d0489f1e01fd7ff33e1b947939940117fa471adfa7820750",
+    "bytes": 643094
+   },
+   "convertidor": "dof_pdf",
+   "nota": "linea_fuente es el número de página del PDF",
+   "conteo": {
+    "articulos": 86,
+    "renglones": 0,
+    "registros": 95,
+    "derogados": 0,
+    "transitorios": 5,
     "decretos": 0
    }
   },

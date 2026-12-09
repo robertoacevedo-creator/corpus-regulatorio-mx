@@ -127,6 +127,8 @@ En las leyes de Durango la ficha dice `"ambito": "estatal"` y `"medio_oficial": 
 - En la NOM-052, todas las palabras del PDF están en algún registro, salvo el índice, que no se guarda porque solo repite los encabezados.
 - En las demás NOM (tanda 3) se guardan los numerales, transitorios, cierre y apéndices o guías. Las tablas que vienen dentro de un numeral o de un apéndice quedan como texto corrido: las columnas pueden salir intercaladas. Para citar una tabla así, conviene revisar el PDF original.
 - En los reglamentos en PDF, las tablas (por ejemplo, el tabulador de multas del Reglamento de Transporte Terrestre) quedan como texto corrido dentro de su artículo.
+- En la NOM-054, las tablas de incompatibilidad (anexos 2 y 5) y la lista de grupos del anexo 4 vienen en matrices o en varias columnas; su texto en el corpus es aproximado y para usarlas hay que ver el PDF.
+- Si el PDF trae la sección completa del DOF con otra norma después (NOM-161 trae también la NOM-162), solo se carga la norma pedida y el convertidor avisa.
 - Las cabeceras de página de la edición impresa del DOF ("Martes 2 de febrero de 1999 DIARIO OFICIAL...") se quitan del texto.
 - El lector de ids de artículo se probó contra los 932 artículos del corpus de leyes federales: coinciden todos (`1`, `14 Bis`, `20 Bis 1`, `58-1`...).
 

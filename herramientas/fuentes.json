@@ -76,5 +76,9 @@
  {"clave": "Reg_FSST", "convertidor": "dof_articulos", "archivo": "Reglamento Federal de Seguridad y Salud en el Trabajo.pdf",
   "args": ["--fuente", "https://sidof.segob.gob.mx/notas/5368114", "--publicacion", "2014-11-13", "--tipo", "reglamento", "--emisor", "Diario Oficial de la Federación (SIDOF)"]},
  {"clave": "Reg_TTMRP", "convertidor": "dof_articulos", "archivo": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS.pdf",
-  "args": ["--fuente", "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88960.html", "--publicacion", "1993-04-07", "--ultima-reforma", "2012-11-20", "--tipo", "reglamento", "--emisor", "Texto vigente compilado (Orden Jurídico Nacional)"]}
+  "args": ["--fuente", "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88960.html", "--publicacion", "1993-04-07", "--ultima-reforma", "2012-11-20", "--tipo", "reglamento", "--emisor", "Texto vigente compilado (Orden Jurídico Nacional)"]},
+ {"clave": "NOM-054-SEMARNAT-1993", "convertidor": "dof_pdf", "archivo": "Norma Oficial Mexicana NOM-054-SEMARNAT-1993.pdf",
+  "args": ["--fuente", "https://sidof.segob.gob.mx/notas/4795538", "--publicacion", "1993-10-22", "--emisor", "SEMARNAT (texto con la nomenclatura actualizada; publicación original en el DOF)"]},
+ {"clave": "NOM-161-SEMARNAT-2011", "convertidor": "dof_pdf", "archivo": "Nom 161 semarnat 2011.pdf",
+  "args": ["--fuente", "https://sidof.segob.gob.mx/notas/5286505", "--publicacion", "2013-02-01", "--emisor", "Diario Oficial de la Federación (SIDOF)"]}
 ]

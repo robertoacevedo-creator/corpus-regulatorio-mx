@@ -2,6 +2,15 @@
 
 Las entradas nuevas van arriba.
 
+## v6 (9-dic-2026)
+
+Tanda 3b, segunda parte: dos NOM de SEMARNAT en PDF.
+
+- NOM-054-SEMARNAT-1993 (incompatibilidad entre residuos peligrosos): 30 numerales y anexos. DOF 22-10-1993 (como NOM-CRP-003-ECOL/1993). El PDF es la compilación de SEMARNAT con la nomenclatura actualizada; no tiene transitorios (su vigencia está en el numeral 10). Las matrices de los anexos 2, 4 y 5 quedan aproximadas: ver el PDF.
+- NOM-161-SEMARNAT-2011 (residuos de manejo especial sujetos a plan de manejo): 86 numerales y anexo, 5 transitorios. DOF 01-02-2013. El PDF trae también la NOM-162 (tortugas marinas), que no se carga.
+
+Convertidor del DOF: corta el PDF donde empieza otra publicación; separa numerales pegados al texto ("5.3Ley"); quita rayas de separación; reconoce "Dada en" como cierre; une las tablas cuyo título se repite en la página siguiente; separa un numeral que empieza después de un renglón lleno terminado en punto. Con esto la NOM-003-SEGOB queda mejor partida (5.2 y 5.3 estaban dentro del 5.1) y se quitan rayas sueltas en la NOM-020 y la NOM-047. La NOM-052 sigue idéntica.
+
 ## v5 (9-dic-2026)
 
 Tanda 3b, primera parte: dos reglamentos federales en PDF. Convertidor nuevo `convertidores/dof_articulos.py` (reutiliza el de Diputados con un perfil para PDF); sus casos se agregaron a `pruebas/test_dof_pdf.py`.
