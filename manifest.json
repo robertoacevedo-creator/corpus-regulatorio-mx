@@ -1,5 +1,5 @@
 {
- "version": "v4",
+ "version": "v6",
  "fecha": "2026-12-09",
  "archivos": {
   ".github/workflows/validar.yml": {
@@ -18,19 +18,19 @@
    "lineas": 10
   },
   "CAMBIOS.md": {
-   "sha256": "4c4f2ab2c80d4754c1c5b912eae849d9d89ac58d1e1e35c02c5b6c33e3e4c306",
-   "bytes": 8773,
-   "lineas": 84
+   "sha256": "d7ba81844a15bd0c7b11c8eb23ba7b09fc0ae1cd427171ac8e36f9d82a37b0c8",
+   "bytes": 10683,
+   "lineas": 102
   },
   "README.md": {
-   "sha256": "2c41e5097cca4d795573c37498d283c66519447ada869c81367e89a289f909b0",
-   "bytes": 13553,
-   "lineas": 163
+   "sha256": "c616e18ecd32711dc98686da97a1ce5fefad91f38d2a6653bb3ea93b0708cb50",
+   "bytes": 14298,
+   "lineas": 167
   },
   "catalogo.json": {
-   "sha256": "c2109b7a770ae9f57ad746419645a3644a363a5bc0a0e59703ea52e92c2f7687",
-   "bytes": 31868,
-   "lineas": 1066
+   "sha256": "eb8ab21596c136db34ef90082bc09116d594d39e5cf449e26b345d1a9908ed2d",
+   "bytes": 35882,
+   "lineas": 1182
   },
   "convertidores/comun.py": {
    "sha256": "cbe23ebd9ed03129151136e46927cebd69470f99558d639348d22a97ffbc35f5",
@@ -47,10 +47,15 @@
    "bytes": 18881,
    "lineas": 401
   },
+  "convertidores/dof_articulos.py": {
+   "sha256": "4b8b2bc801ad49c397f2d398e0eba7a96408be9e35de4f02dc743192cff6ef91",
+   "bytes": 6133,
+   "lineas": 128
+  },
   "convertidores/dof_pdf.py": {
-   "sha256": "798890c8ee752e2eec763a5b59b5f85e656ebc554664124de0583257a1c778f0",
-   "bytes": 33761,
-   "lineas": 687
+   "sha256": "b01727becc60e7b1e79ed8e44fa4a392feff3bbdf96f633e430293cb92bdaebf",
+   "bytes": 36506,
+   "lineas": 724
   },
   "corpus/CFF/articulos.jsonl": {
    "sha256": "63b114995158e34e70eb8244d62bf7b464de0f77fc983c66e2fdaaeb7db80521",
@@ -343,12 +348,12 @@
    "lineas": 29
   },
   "corpus/NOM-003-SEGOB-2011/articulos.jsonl": {
-   "sha256": "d08689cd85d1d84ea76f1377427a818faf62e6df157065a2b08a485d113a5f16",
-   "bytes": 52416,
-   "lineas": 87
+   "sha256": "9196ccf86444e02da85bb04bb57971ebc832cb842f95a351199a00ad1cca6709",
+   "bytes": 53121,
+   "lineas": 90
   },
   "corpus/NOM-003-SEGOB-2011/ficha.json": {
-   "sha256": "d7ec982ac3a10beca496a54067f9584fa04f5b67577657fb7c496906d76f7d89",
+   "sha256": "e45c0e86b0af0047b31d222c204a9c4d8b284720922369a3415e99e96a17dc29",
    "bytes": 837,
    "lineas": 29
   },
@@ -373,8 +378,8 @@
    "lineas": 29
   },
   "corpus/NOM-020-STPS-2011/articulos.jsonl": {
-   "sha256": "57cbc1ebd05acdf8c43a5a1d8b9fc637c49fa3adbed66a5c12016efce3ff37fd",
-   "bytes": 126609,
+   "sha256": "0e6e0f777e215b1a2000160e46eeaf43d5440258034f2afb30f1525c3167528e",
+   "bytes": 126591,
    "lineas": 167
   },
   "corpus/NOM-020-STPS-2011/ficha.json": {
@@ -393,8 +398,8 @@
    "lineas": 29
   },
   "corpus/NOM-047-SSA1-2011/articulos.jsonl": {
-   "sha256": "153b7532a62a543652ad9bd9220ea76baadc69d075141f723bfe384bced32a12",
-   "bytes": 104102,
+   "sha256": "3976762926e52450737c2988a8d6c8df8515854026daf739e34c48c246704433",
+   "bytes": 104070,
    "lineas": 180
   },
   "corpus/NOM-047-SSA1-2011/ficha.json": {
@@ -410,6 +415,26 @@
   "corpus/NOM-052-SEMARNAT-2005/ficha.json": {
    "sha256": "e93d9d8579d6cfad43089d1b7f807891e704db22115b1956eb07b84edc414f09",
    "bytes": 897,
+   "lineas": 29
+  },
+  "corpus/NOM-054-SEMARNAT-1993/articulos.jsonl": {
+   "sha256": "9369eb0d1375fd93f60137e316e41389f618b397b22c71de20950d1aaf154204",
+   "bytes": 70635,
+   "lineas": 38
+  },
+  "corpus/NOM-054-SEMARNAT-1993/ficha.json": {
+   "sha256": "2b73b490d4070ff4c69a56928b362eea4d454771a4847cd350ab325e1a9fe148",
+   "bytes": 996,
+   "lineas": 29
+  },
+  "corpus/NOM-161-SEMARNAT-2011/articulos.jsonl": {
+   "sha256": "a35eb4ee43c1fda79894ae2cc68b5f7b4ca27b4b9ab1324e5138430c370df742",
+   "bytes": 57434,
+   "lineas": 95
+  },
+  "corpus/NOM-161-SEMARNAT-2011/ficha.json": {
+   "sha256": "fd829710f6a7f3e23d61029fe270f2bb10554164ff5b562225031638ab4e973d",
+   "bytes": 1068,
    "lineas": 29
   },
   "corpus/NOM-182-SSA1-2010/articulos.jsonl": {
@@ -431,6 +456,16 @@
    "sha256": "689ea915ada02bfbe402101676ca79cbbc26467a65328bad3d0f9b32620e730a",
    "bytes": 719,
    "lineas": 28
+  },
+  "corpus/Reg_FSST/articulos.jsonl": {
+   "sha256": "c4b76828dd48a4a421143a2617ea5e83e96fe715585faf838ce501c16ea57191",
+   "bytes": 192741,
+   "lineas": 133
+  },
+  "corpus/Reg_FSST/ficha.json": {
+   "sha256": "65315f3d612032e66e9eaa11e4cf03f513b7c910c23a5a7212648465acc106ee",
+   "bytes": 815,
+   "lineas": 29
   },
   "corpus/Reg_LAN/articulos.jsonl": {
    "sha256": "2534153e3b9bfd58506a456181833d5d8c33bde4e492ee91fd397bf1ed0d0828",
@@ -542,6 +577,16 @@
    "bytes": 840,
    "lineas": 28
   },
+  "corpus/Reg_TTMRP/articulos.jsonl": {
+   "sha256": "071de60917ed5195397282e2aba64206706842c12122587df49f60537950f99b",
+   "bytes": 137821,
+   "lineas": 144
+  },
+  "corpus/Reg_TTMRP/ficha.json": {
+   "sha256": "604c2e69e021b5253e3b8eb842dc64bca1a052dacaca8f0bf80501d8b82b27dc",
+   "bytes": 899,
+   "lineas": 29
+  },
   "herramientas/avisos.py": {
    "sha256": "6a74bc6962e543ad671682cc8c7025f5410f9a58612b0ecedd5010f4d8bf724b",
    "bytes": 5979,
@@ -558,14 +603,14 @@
    "lineas": 263
   },
   "herramientas/control.json": {
-   "sha256": "45160a4843dcf2222bbc9b59f6a82b866cb813d1a6c35b36fbe1e3b5176c4ea2",
-   "bytes": 12462,
-   "lineas": 407
+   "sha256": "7e582f2c7fc92cf6fd897c27bb2e5d0e37dd20386b7cd9667cacdcee719dc3de",
+   "bytes": 14044,
+   "lineas": 457
   },
   "herramientas/fuentes.json": {
-   "sha256": "7edcdce3f065548b9825cd95fa15c8084df3237d989b51d36e077d2c2c9ba382",
-   "bytes": 8338,
-   "lineas": 76
+   "sha256": "50e891dc638def8d0af24a7d4e7194f6c87a93b3bad308367b59b72dc36bfe0e",
+   "bytes": 9628,
+   "lineas": 84
   },
   "herramientas/publicar.py": {
    "sha256": "f3e38c3fc9281002eb1f6cd434b3c1cdf8a1900586c07cb74b38294e41a3852d",
@@ -593,9 +638,9 @@
    "lineas": 132
   },
   "pruebas/test_dof_pdf.py": {
-   "sha256": "b38bc4dd215d19974460aa3fee16107e4641e3e66814b5cdf0e9203014e6c9b1",
-   "bytes": 3967,
-   "lineas": 86
+   "sha256": "fc8443a827e5a3cb51cc00f74319d80ea1b59b828e889cf949314027fccb22c4",
+   "bytes": 6756,
+   "lineas": 131
   },
   "pruebas/test_durango.py": {
    "sha256": "ab605f06489690f27cb01a2e17dd92867c9c97d0933788ec596cd040fba2fd5e",
@@ -641,8 +686,11 @@
   "NOM-026-STPS-2008",
   "NOM-047-SSA1-2011",
   "NOM-052-SEMARNAT-2005",
+  "NOM-054-SEMARNAT-1993",
+  "NOM-161-SEMARNAT-2011",
   "NOM-182-SSA1-2010",
   "Reg_CFF",
+  "Reg_FSST",
   "Reg_LAN",
   "Reg_LAdua",
   "Reg_LFCPrecQuim",
@@ -650,6 +698,7 @@
   "Reg_LGEEPA_MRETC",
   "Reg_LGPC",
   "Reg_LGPGIR",
-  "Reg_LGS_MCSAEPS"
+  "Reg_LGS_MCSAEPS",
+  "Reg_TTMRP"
  ]
 }

@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-161-SEMARNAT-2011",
+ "nombre": "NORMA Oficial Mexicana NOM-161-SEMARNAT-2011, Que establece los criterios para clasificar a losResiduos deManejo Especialy determinar cuáles están sujetos aPlandeManejo; el listado de los mismos, el procedimiento para la inclusión o exclusión a dicho listado; así como los elementos y procedimientos para la formulación de los planes de manejo.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5286505",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2013-02-01",
+ "ultima_reforma_dof": "2013-02-01",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Nom 161 semarnat 2011.pdf",
+  "sha256": "8dd9116aa582b390d0489f1e01fd7ff33e1b947939940117fa471adfa7820750",
+  "bytes": 643094
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 86,
+  "renglones": 0,
+  "registros": 95,
+  "derogados": 0,
+  "transitorios": 5,
+  "decretos": 0
+ }
+}

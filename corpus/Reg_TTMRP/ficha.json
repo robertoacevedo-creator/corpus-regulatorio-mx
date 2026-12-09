@@ -1,0 +1,29 @@
+{
+ "clave": "Reg_TTMRP",
+ "nombre": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS",
+ "tipo": "reglamento",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Texto vigente compilado (Orden Jurídico Nacional)",
+  "url": "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88960.html",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "1993-04-07",
+ "ultima_reforma_dof": "2012-11-20",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "REGLAMENTO PARA EL TRANSPORTE TERRESTRE DE MATERIALES Y RESIDUOS PELIGROSOS.pdf",
+  "sha256": "759c4d71d69fdd634f1e8a31466677f3915ab8941bfde2d51c08977572fd01a3",
+  "bytes": 260606
+ },
+ "convertidor": "dof_articulos",
+ "nota": "linea_fuente es el número de párrafo rearmado del PDF",
+ "conteo": {
+  "articulos": 140,
+  "renglones": 0,
+  "registros": 144,
+  "derogados": 0,
+  "transitorios": 4,
+  "decretos": 0
+ }
+}

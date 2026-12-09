@@ -11,6 +11,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "convertidores"))
+import dof_articulos as da  # noqa: E402
 import dof_pdf as d  # noqa: E402
 
 fallas = []
@@ -80,7 +81,51 @@ revisa("cierre Sufragio", d.es_cierre("Sufragio Efectivo. No Reelección."), Tru
 revisa("cierre México", d.es_cierre("México, D.F., a 6 de enero de 2011.- El Comisionado"), True)
 revisa("no es cierre", d.es_cierre("Mexicano el que se publique"), False)
 
+# Sin sangría: renglón lleno que termina en punto y numeral nuevo al margen
+plano = [
+    (1, 24, "7. SANCIONES", 115),
+    (1, 24, "El incumplimiento a las disposiciones de esta norma será sancionado conforme", R),
+    (1, 24, "a la Ley y demás ordenamientos jurídicos aplicables, de acuerdo con lo que", R),
+    (1, 24, "disponga la autoridad competente y su reglamento en la materia que aplique.", R - 30),
+    (1, 24, "8. BIBLIOGRAFÍA", 131),
+]
+revisa("sin sangría", [p["texto"][:2] for p in d.parrafos(plano)], ["7.", "8."])
+
+# Numeral pegado al texto y otra publicación en el mismo PDF
+revisa("numeral pegado", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "5.3Ley"), "5.3 Ley")
+revisa("numeral pegado mayúsculas", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "4.DEFINICIONES"), "4. DEFINICIONES")
+revisa("numeral con espacio", d.RE_NUMERAL_PEGADO.sub(r"\1 ", "4.1 Incompatibilidad"), "4.1 Incompatibilidad")
+revisa("otra publicación", bool(d.RE_OTRA_PUBLICACION.match("______ NORMA Oficial Mexicana NOM-162-SEMARNAT-2012, Que")), True)
+revisa("no es otra publicación", bool(d.RE_OTRA_PUBLICACION.match("Norma Oficial Mexicana NOM-052 citada")), False)
+
+# Reglamentos por artículos (dof_articulos): renglón lleno sigue; artículo, fracción o
+# inciso empiezan párrafo; nombre de capítulo partido en dos renglones centrados se une.
+reglamento = [
+    (1, 270, "Capítulo Primero", 342),
+    (1, 235, "Comisión Consultiva Nacional de", 377),
+    (1, 238, "Seguridad y Salud en el Trabajo", 374),
+    (1, 99, "Artículo 1. El presente Reglamento es de orden público e interés social y de", R),
+    (1, 85, "observancia general.", 166),
+    (1, 99, "Artículo 2. Para efectos de este Reglamento se entenderá por algo largo que", R),
+    (1, 85, "I. Primera fracción;", 200),
+    (1, 85, "a) Inciso que también es largo y llega hasta el margen derecho de la hoja y", R),
+    (1, 85, "sigue aquí.", 150),
+    (1, 85, "TRANSITORIOS", 150),
+]
+revisa("reglamento", [p["texto"] for p in da.parrafos(reglamento)], [
+    "Capítulo Primero",
+    "Comisión Consultiva Nacional de Seguridad y Salud en el Trabajo",
+    "Artículo 1. El presente Reglamento es de orden público e interés social y de observancia general.",
+    "Artículo 2. Para efectos de este Reglamento se entenderá por algo largo que",
+    "I. Primera fracción;",
+    "a) Inciso que también es largo y llega hasta el margen derecho de la hoja y sigue aquí.",
+    "TRANSITORIOS",
+])
+revisa("artículo sin punto", da.RE_ARTICULO_SIN_PUNTO.sub(r"\1.- ", "ARTÍCULO 44 El Autotransportista"),
+       "ARTÍCULO 44.- El Autotransportista")
+revisa("artículo Bis sin punto", da.RE_ARTICULO_SIN_PUNTO.sub(r"\1.- ", "ARTÍCULO 57 Bis.- Los"), "ARTÍCULO 57 Bis.- Los")
+
 if fallas:
     print("\n".join(fallas))
     sys.exit(1)
-print("OK: convertidor del DOF")
+print("OK: convertidores del DOF (NOM y reglamentos)")
