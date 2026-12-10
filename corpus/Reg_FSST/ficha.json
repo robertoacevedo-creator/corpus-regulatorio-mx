@@ -1,0 +1,29 @@
+{
+ "clave": "Reg_FSST",
+ "nombre": "REGLAMENTO FEDERAL DE SEGURIDAD Y SALUD EN EL TRABAJO",
+ "tipo": "reglamento",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5368114",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2014-11-13",
+ "ultima_reforma_dof": "2014-11-13",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Reglamento Federal de Seguridad y Salud en el Trabajo.pdf",
+  "sha256": "cf72b854f7847a26c7be867867d634baad8df6b660482531b84411fe26be41ff",
+  "bytes": 542466
+ },
+ "convertidor": "dof_articulos",
+ "nota": "linea_fuente es el número de párrafo rearmado del PDF",
+ "conteo": {
+  "articulos": 126,
+  "renglones": 0,
+  "registros": 133,
+  "derogados": 0,
+  "transitorios": 7,
+  "decretos": 0
+ }
+}

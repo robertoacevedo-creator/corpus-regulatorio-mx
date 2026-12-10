@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-020-STPS-2011",
+ "nombre": "NORMA Oficial Mexicana NOM-020-STPS-2011, Recipientes sujetos a presión, recipientes criogénicos y generadores de vapor o calderas - Funcionamiento - Condiciones de Seguridad.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5229908",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2011-12-27",
+ "ultima_reforma_dof": "2011-12-27",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Nom 020 stps 2011.pdf",
+  "sha256": "d00e5bf2db2da9ffb55b3dc04862df1d836ef01332df3c107d87f436af9a7a03",
+  "bytes": 2196066
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 156,
+  "renglones": 0,
+  "registros": 167,
+  "derogados": 0,
+  "transitorios": 5,
+  "decretos": 0
+ }
+}

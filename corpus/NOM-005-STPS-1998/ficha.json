@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-005-STPS-1998",
+ "nombre": "NORMA Oficial Mexicana NOM-005-STPS-1998, Relativa a las condiciones de seguridad e higiene en los centros de trabajo para el manejo, transporte y almacenamiento de sustancias químicas peligrosas.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/4943543",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "1999-02-02",
+ "ultima_reforma_dof": "1999-02-02",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Nom 005 stps 1998.pdf",
+  "sha256": "0b7b3e2eaa3bd590efae36b873952231c6559b6ae06ad7f537aa187f58b2ffcb",
+  "bytes": 199240
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 72,
+  "renglones": 0,
+  "registros": 79,
+  "derogados": 0,
+  "transitorios": 3,
+  "decretos": 0
+ }
+}

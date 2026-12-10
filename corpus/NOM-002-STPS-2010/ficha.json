@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-002-STPS-2010",
+ "nombre": "NORMA Oficial Mexicana NOM-002-STPS-2010, Condiciones de seguridad-Prevención y protección contra incendios en los centros de trabajo.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5170410",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2010-12-09",
+ "ultima_reforma_dof": "2010-12-09",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "NORMA Oficial Mexicana NOM-002-STPS-2010, Condiciones de seguridad-Prevención y protección contra incendios en los centros de trabajo.pdf",
+  "sha256": "8677aa27d76f5856b5f51dea70fd5f994400fc868f70feeae667e14b0cb65aa8",
+  "bytes": 573356
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 134,
+  "renglones": 0,
+  "registros": 141,
+  "derogados": 0,
+  "transitorios": 4,
+  "decretos": 0
+ }
+}

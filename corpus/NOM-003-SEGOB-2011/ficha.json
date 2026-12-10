@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-003-SEGOB-2011",
+ "nombre": "NORMA Oficial Mexicana NOM-003-SEGOB-2011, Señales y avisos para protección civil.- Colores, formas y símbolos a utilizar.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5226545",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2011-12-23",
+ "ultima_reforma_dof": "2011-12-23",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Nom 003 segob 2011.pdf",
+  "sha256": "7bc2c0feb7f0aa16bcf760be64be412655c44d39b48eff68a00a4bc981054de8",
+  "bytes": 752543
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 84,
+  "renglones": 0,
+  "registros": 90,
+  "derogados": 0,
+  "transitorios": 3,
+  "decretos": 0
+ }
+}

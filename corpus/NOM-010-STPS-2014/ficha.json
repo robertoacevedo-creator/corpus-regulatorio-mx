@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-010-STPS-2014",
+ "nombre": "NORMA Oficial Mexicana NOM-010-STPS-2014, Agentes químicos contaminantes del ambiente laboral-Reconocimiento, evaluación y control.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5349298",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2014-04-28",
+ "ultima_reforma_dof": "2014-04-28",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "NOM 010 STPS 2014.pdf",
+  "sha256": "68ad577dda107bb5e7c3bda346a42844347ba6f68db1a2371a714ebbeb1760ce",
+  "bytes": 821866
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 206,
+  "renglones": 0,
+  "registros": 217,
+  "derogados": 0,
+  "transitorios": 6,
+  "decretos": 0
+ }
+}

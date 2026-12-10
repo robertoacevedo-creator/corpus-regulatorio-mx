@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-182-SSA1-2010",
+ "nombre": "NORMA Oficial Mexicana NOM-182-SSA1-2010, Etiquetado de nutrientes vegetales.",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "Diario Oficial de la Federación (SIDOF)",
+  "url": "https://sidof.segob.gob.mx/notas/5186986",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "2011-04-21",
+ "ultima_reforma_dof": "2011-04-21",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "NORMA Oficial Mexicana NOM-182-SSA1-2010, Etiquetado de nutrientes vegetales.pdf",
+  "sha256": "d828a2dfb2a56eef082f3c025b4cb975468a5c409a15a2dc20ee6741e8aeec1d",
+  "bytes": 120594
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 106,
+  "renglones": 0,
+  "registros": 109,
+  "derogados": 0,
+  "transitorios": 0,
+  "decretos": 0
+ }
+}

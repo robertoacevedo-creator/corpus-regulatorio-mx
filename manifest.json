@@ -1,11 +1,11 @@
 {
- "version": "v3",
+ "version": "v6",
  "fecha": "2026-12-09",
  "archivos": {
   ".github/workflows/validar.yml": {
-   "sha256": "fd7c4571699ee5fe208dca2fdc967078fd82860005df17653eda064a2153dbb1",
-   "bytes": 843,
-   "lineas": 26
+   "sha256": "7a5edc6f0a9385a5d5f3d5b45fef103f844b2ff9272455bea322566f1d303b4d",
+   "bytes": 1066,
+   "lineas": 30
   },
   ".github/workflows/vigilante.yml": {
    "sha256": "074358a62a9ecabd393670ff55f9ed0c82e1f4a5f49445d12bf68f732b047497",
@@ -18,19 +18,19 @@
    "lineas": 10
   },
   "CAMBIOS.md": {
-   "sha256": "5c52d8a3bb41f7e6b1abadd83ba850b3f8fe91bebde52539083fdf109e607750",
-   "bytes": 6694,
-   "lineas": 66
+   "sha256": "d7ba81844a15bd0c7b11c8eb23ba7b09fc0ae1cd427171ac8e36f9d82a37b0c8",
+   "bytes": 10683,
+   "lineas": 102
   },
   "README.md": {
-   "sha256": "39b6745aa939148aac7bcff424c5bb25208edbc15e414107b36102e14c027a44",
-   "bytes": 12937,
-   "lineas": 161
+   "sha256": "c616e18ecd32711dc98686da97a1ce5fefad91f38d2a6653bb3ea93b0708cb50",
+   "bytes": 14298,
+   "lineas": 167
   },
   "catalogo.json": {
-   "sha256": "659a46b32b27be1fe7ef5032170de7d58eaff5d53da752c959ccbec6e701e7f6",
-   "bytes": 23398,
-   "lineas": 805
+   "sha256": "eb8ab21596c136db34ef90082bc09116d594d39e5cf449e26b345d1a9908ed2d",
+   "bytes": 35882,
+   "lineas": 1182
   },
   "convertidores/comun.py": {
    "sha256": "cbe23ebd9ed03129151136e46927cebd69470f99558d639348d22a97ffbc35f5",
@@ -47,10 +47,15 @@
    "bytes": 18881,
    "lineas": 401
   },
+  "convertidores/dof_articulos.py": {
+   "sha256": "4b8b2bc801ad49c397f2d398e0eba7a96408be9e35de4f02dc743192cff6ef91",
+   "bytes": 6133,
+   "lineas": 128
+  },
   "convertidores/dof_pdf.py": {
-   "sha256": "7798b850875475fa2ca01f13499fb602fc1795763f6da0f7715dea3768c57259",
-   "bytes": 25643,
-   "lineas": 555
+   "sha256": "b01727becc60e7b1e79ed8e44fa4a392feff3bbdf96f633e430293cb92bdaebf",
+   "bytes": 36506,
+   "lineas": 724
   },
   "corpus/CFF/articulos.jsonl": {
    "sha256": "63b114995158e34e70eb8244d62bf7b464de0f77fc983c66e2fdaaeb7db80521",
@@ -322,6 +327,86 @@
    "bytes": 687,
    "lineas": 28
   },
+  "corpus/NOM-002-SEMARNAT-1996/articulos.jsonl": {
+   "sha256": "cbb6b1bb7b21a773e243f46b8bd4ab4e1a620712fc951272f822c54b7825bf5b",
+   "bytes": 50630,
+   "lineas": 79
+  },
+  "corpus/NOM-002-SEMARNAT-1996/ficha.json": {
+   "sha256": "903743d337f6a60236741e40f6501d8b1fead6edaf88a11aea3478d3b2c84f4e",
+   "bytes": 914,
+   "lineas": 29
+  },
+  "corpus/NOM-002-STPS-2010/articulos.jsonl": {
+   "sha256": "8a12bc53d4189f5740dfa1abdd8c2be89bc3adc0e2bc3111f4566e11ed57c742",
+   "bytes": 187173,
+   "lineas": 141
+  },
+  "corpus/NOM-002-STPS-2010/ficha.json": {
+   "sha256": "c4480ce91ea9b0217078e146f9fcb831a360f236d1682638157c9a9fef7127c4",
+   "bytes": 966,
+   "lineas": 29
+  },
+  "corpus/NOM-003-SEGOB-2011/articulos.jsonl": {
+   "sha256": "9196ccf86444e02da85bb04bb57971ebc832cb842f95a351199a00ad1cca6709",
+   "bytes": 53121,
+   "lineas": 90
+  },
+  "corpus/NOM-003-SEGOB-2011/ficha.json": {
+   "sha256": "e45c0e86b0af0047b31d222c204a9c4d8b284720922369a3415e99e96a17dc29",
+   "bytes": 837,
+   "lineas": 29
+  },
+  "corpus/NOM-005-STPS-1998/articulos.jsonl": {
+   "sha256": "4e22d3c70534170aaf2e7849b556d23dbef9d5d7b057be14a94ad4153422965a",
+   "bytes": 56446,
+   "lineas": 79
+  },
+  "corpus/NOM-005-STPS-1998/ficha.json": {
+   "sha256": "653625a13521853c89a4164fa126aaeb27941e67338bdbec63570571c1c2c6ec",
+   "bytes": 907,
+   "lineas": 29
+  },
+  "corpus/NOM-010-STPS-2014/articulos.jsonl": {
+   "sha256": "78d81bb3dadf5775efbc61620d9b13cee06680e18aaf1b5dc5d6067ce606c027",
+   "bytes": 281272,
+   "lineas": 217
+  },
+  "corpus/NOM-010-STPS-2014/ficha.json": {
+   "sha256": "62eb9290b96909fd0b2dc4105e23c2af5079941055356948c4e3fd1692ecc040",
+   "bytes": 845,
+   "lineas": 29
+  },
+  "corpus/NOM-020-STPS-2011/articulos.jsonl": {
+   "sha256": "0e6e0f777e215b1a2000160e46eeaf43d5440258034f2afb30f1525c3167528e",
+   "bytes": 126591,
+   "lineas": 167
+  },
+  "corpus/NOM-020-STPS-2011/ficha.json": {
+   "sha256": "5c92e60503a38de1188b5c93495a8ef9cb12018a25978bb4aa16a1189896bcc8",
+   "bytes": 890,
+   "lineas": 29
+  },
+  "corpus/NOM-026-STPS-2008/articulos.jsonl": {
+   "sha256": "1ab1fc43ad9029912de0fa05953ec0d6d9c0380b64569cc2c44a2eaae267d3e0",
+   "bytes": 82580,
+   "lineas": 102
+  },
+  "corpus/NOM-026-STPS-2008/ficha.json": {
+   "sha256": "4d5d5cd01ca58b5f8e26fbf82e29d61219d4be87c9217347602bc558c90014d6",
+   "bytes": 861,
+   "lineas": 29
+  },
+  "corpus/NOM-047-SSA1-2011/articulos.jsonl": {
+   "sha256": "3976762926e52450737c2988a8d6c8df8515854026daf739e34c48c246704433",
+   "bytes": 104070,
+   "lineas": 180
+  },
+  "corpus/NOM-047-SSA1-2011/ficha.json": {
+   "sha256": "1129449c8f4ef7e61b840ac64d04d17699bf83d6b61aa67fcc3a76431053940e",
+   "bytes": 871,
+   "lineas": 29
+  },
   "corpus/NOM-052-SEMARNAT-2005/articulos.jsonl": {
    "sha256": "589fae72bc9695275aaa13b383929906a3d2a6d6ec93661ce7cbbaae22371786",
    "bytes": 373157,
@@ -330,6 +415,36 @@
   "corpus/NOM-052-SEMARNAT-2005/ficha.json": {
    "sha256": "e93d9d8579d6cfad43089d1b7f807891e704db22115b1956eb07b84edc414f09",
    "bytes": 897,
+   "lineas": 29
+  },
+  "corpus/NOM-054-SEMARNAT-1993/articulos.jsonl": {
+   "sha256": "9369eb0d1375fd93f60137e316e41389f618b397b22c71de20950d1aaf154204",
+   "bytes": 70635,
+   "lineas": 38
+  },
+  "corpus/NOM-054-SEMARNAT-1993/ficha.json": {
+   "sha256": "2b73b490d4070ff4c69a56928b362eea4d454771a4847cd350ab325e1a9fe148",
+   "bytes": 996,
+   "lineas": 29
+  },
+  "corpus/NOM-161-SEMARNAT-2011/articulos.jsonl": {
+   "sha256": "a35eb4ee43c1fda79894ae2cc68b5f7b4ca27b4b9ab1324e5138430c370df742",
+   "bytes": 57434,
+   "lineas": 95
+  },
+  "corpus/NOM-161-SEMARNAT-2011/ficha.json": {
+   "sha256": "fd829710f6a7f3e23d61029fe270f2bb10554164ff5b562225031638ab4e973d",
+   "bytes": 1068,
+   "lineas": 29
+  },
+  "corpus/NOM-182-SSA1-2010/articulos.jsonl": {
+   "sha256": "a922393eb64085f8df11fb3a915e2b38e7c42e0a9738c2b47e0cd7545eb6930e",
+   "bytes": 48454,
+   "lineas": 109
+  },
+  "corpus/NOM-182-SSA1-2010/ficha.json": {
+   "sha256": "c930445364ecf4ad8cef1d9d721ba547caded7a98d1972ce63b6f02679015b5d",
+   "bytes": 848,
    "lineas": 29
   },
   "corpus/Reg_CFF/articulos.jsonl": {
@@ -341,6 +456,16 @@
    "sha256": "689ea915ada02bfbe402101676ca79cbbc26467a65328bad3d0f9b32620e730a",
    "bytes": 719,
    "lineas": 28
+  },
+  "corpus/Reg_FSST/articulos.jsonl": {
+   "sha256": "c4b76828dd48a4a421143a2617ea5e83e96fe715585faf838ce501c16ea57191",
+   "bytes": 192741,
+   "lineas": 133
+  },
+  "corpus/Reg_FSST/ficha.json": {
+   "sha256": "65315f3d612032e66e9eaa11e4cf03f513b7c910c23a5a7212648465acc106ee",
+   "bytes": 815,
+   "lineas": 29
   },
   "corpus/Reg_LAN/articulos.jsonl": {
    "sha256": "2534153e3b9bfd58506a456181833d5d8c33bde4e492ee91fd397bf1ed0d0828",
@@ -452,6 +577,16 @@
    "bytes": 840,
    "lineas": 28
   },
+  "corpus/Reg_TTMRP/articulos.jsonl": {
+   "sha256": "071de60917ed5195397282e2aba64206706842c12122587df49f60537950f99b",
+   "bytes": 137821,
+   "lineas": 144
+  },
+  "corpus/Reg_TTMRP/ficha.json": {
+   "sha256": "604c2e69e021b5253e3b8eb842dc64bca1a052dacaca8f0bf80501d8b82b27dc",
+   "bytes": 899,
+   "lineas": 29
+  },
   "herramientas/avisos.py": {
    "sha256": "6a74bc6962e543ad671682cc8c7025f5410f9a58612b0ecedd5010f4d8bf724b",
    "bytes": 5979,
@@ -468,14 +603,14 @@
    "lineas": 263
   },
   "herramientas/control.json": {
-   "sha256": "6db53ae7261eca6212d026d31e1d76b1942a9a05d531cd7d9f213a238c0c9378",
-   "bytes": 9852,
-   "lineas": 317
+   "sha256": "7e582f2c7fc92cf6fd897c27bb2e5d0e37dd20386b7cd9667cacdcee719dc3de",
+   "bytes": 14044,
+   "lineas": 457
   },
   "herramientas/fuentes.json": {
-   "sha256": "b79478d6d1aa1e9f2717fdd23ddd1e581cc2191053bed1563d748592e936c18c",
-   "bytes": 5901,
-   "lineas": 58
+   "sha256": "50e891dc638def8d0af24a7d4e7194f6c87a93b3bad308367b59b72dc36bfe0e",
+   "bytes": 9628,
+   "lineas": 84
   },
   "herramientas/publicar.py": {
    "sha256": "f3e38c3fc9281002eb1f6cd434b3c1cdf8a1900586c07cb74b38294e41a3852d",
@@ -501,6 +636,11 @@
    "sha256": "2c19b0b3f396b3dae4eff1d033bb70511d5231e42ea4e08c3b317067866bd1bd",
    "bytes": 5946,
    "lineas": 132
+  },
+  "pruebas/test_dof_pdf.py": {
+   "sha256": "fc8443a827e5a3cb51cc00f74319d80ea1b59b828e889cf949314027fccb22c4",
+   "bytes": 6756,
+   "lineas": 131
   },
   "pruebas/test_durango.py": {
    "sha256": "ab605f06489690f27cb01a2e17dd92867c9c97d0933788ec596cd040fba2fd5e",
@@ -537,8 +677,20 @@
   "LGPGIR",
   "LGS",
   "LIVA",
+  "NOM-002-SEMARNAT-1996",
+  "NOM-002-STPS-2010",
+  "NOM-003-SEGOB-2011",
+  "NOM-005-STPS-1998",
+  "NOM-010-STPS-2014",
+  "NOM-020-STPS-2011",
+  "NOM-026-STPS-2008",
+  "NOM-047-SSA1-2011",
   "NOM-052-SEMARNAT-2005",
+  "NOM-054-SEMARNAT-1993",
+  "NOM-161-SEMARNAT-2011",
+  "NOM-182-SSA1-2010",
   "Reg_CFF",
+  "Reg_FSST",
   "Reg_LAN",
   "Reg_LAdua",
   "Reg_LFCPrecQuim",
@@ -546,6 +698,7 @@
   "Reg_LGEEPA_MRETC",
   "Reg_LGPC",
   "Reg_LGPGIR",
-  "Reg_LGS_MCSAEPS"
+  "Reg_LGS_MCSAEPS",
+  "Reg_TTMRP"
  ]
 }

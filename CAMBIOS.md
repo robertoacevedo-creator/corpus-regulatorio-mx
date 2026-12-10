@@ -2,6 +2,42 @@
 
 Las entradas nuevas van arriba.
 
+## v6 (9-dic-2026)
+
+Tanda 3b, segunda parte: dos NOM de SEMARNAT en PDF.
+
+- NOM-054-SEMARNAT-1993 (incompatibilidad entre residuos peligrosos): 30 numerales y anexos. DOF 22-10-1993 (como NOM-CRP-003-ECOL/1993). El PDF es la compilación de SEMARNAT con la nomenclatura actualizada; no tiene transitorios (su vigencia está en el numeral 10). Las matrices de los anexos 2, 4 y 5 quedan aproximadas: ver el PDF.
+- NOM-161-SEMARNAT-2011 (residuos de manejo especial sujetos a plan de manejo): 86 numerales y anexo, 5 transitorios. DOF 01-02-2013. El PDF trae también la NOM-162 (tortugas marinas), que no se carga.
+
+Convertidor del DOF: corta el PDF donde empieza otra publicación; separa numerales pegados al texto ("5.3Ley"); quita rayas de separación; reconoce "Dada en" como cierre; une las tablas cuyo título se repite en la página siguiente; separa un numeral que empieza después de un renglón lleno terminado en punto. Con esto la NOM-003-SEGOB queda mejor partida (5.2 y 5.3 estaban dentro del 5.1) y se quitan rayas sueltas en la NOM-020 y la NOM-047. La NOM-052 sigue idéntica.
+
+## v5 (9-dic-2026)
+
+Tanda 3b, primera parte: dos reglamentos federales en PDF. Convertidor nuevo `convertidores/dof_articulos.py` (reutiliza el de Diputados con un perfil para PDF); sus casos se agregaron a `pruebas/test_dof_pdf.py`.
+
+- Reg_FSST (Reglamento Federal de Seguridad y Salud en el Trabajo): 126 artículos, 7 transitorios. DOF 13-11-2014.
+- Reg_TTMRP (Reglamento para el Transporte Terrestre de Materiales y Residuos Peligrosos): 140 artículos, 4 transitorios. DOF 07-04-1993; texto vigente con última reforma DOF 20-11-2012. El artículo 44 no lleva punto después del número en el original; se agregó y quedó nota.
+
+No se cargó el PDF del Reglamento PLAFEST: es el decreto de reformas de 2014 (solo trae los artículos reformados, con "..." en los demás), no el texto completo del reglamento.
+
+## v4 (9-dic-2026)
+
+Tanda 3a: nueve NOM federales en PDF (DOF). Se cargan con `convertidores/dof_pdf.py`, que se ajustó para leerlas; prueba nueva `pruebas/test_dof_pdf.py`.
+
+- NOM-003-SEGOB-2011 (Señales y avisos para protección civil; desde nov-2024 se llama NOM-003-SSPC-2011): 81 numerales y apéndices, 3 transitorios. DOF 23-12-2011.
+- NOM-005-STPS-1998 (Manejo, transporte y almacenamiento de sustancias químicas peligrosas): 72 numerales y apéndices, 3 transitorios. DOF 02-02-1999.
+- NOM-010-STPS-2014 (Agentes químicos contaminantes del ambiente laboral): 206 numerales y apéndices, 6 transitorios. DOF 28-04-2014.
+- NOM-020-STPS-2011 (Recipientes sujetos a presión, criogénicos y calderas): 156 numerales y apéndices, 5 transitorios. DOF 27-12-2011.
+- NOM-026-STPS-2008 (Colores y señales de seguridad e higiene, fluidos en tuberías): 91 numerales y apéndices, 3 transitorios. DOF 25-11-2008.
+- NOM-047-SSA1-2011 (Índices biológicos de exposición): 176 numerales y apéndices; su vigencia está en el numeral 14 (no tiene transitorios). DOF 06-06-2012.
+- NOM-182-SSA1-2010 (Etiquetado de nutrientes vegetales): 106 numerales; su vigencia está en el numeral 8.1 (no tiene transitorios). DOF 21-04-2011.
+- NOM-002-SEMARNAT-1996 (descargas de aguas residuales a alcantarillado; el texto publicado dice NOM-002-ECOL-1996): 73 numerales y apéndices, 3 transitorios. DOF 03-06-1998.
+- NOM-002-STPS-2010 (Prevención y protección contra incendios): 134 numerales y apéndices, 4 transitorios. DOF 09-12-2010.
+
+Convertidor del DOF: quita las cabeceras de página de la edición impresa; arma párrafos con sangría de primera línea o francesa, midiendo los márgenes página por página (sirve para la impresión web, donde cambian); reconoce el índice aunque no tenga título; guarda apéndices y guías de referencia como registros propios. La NOM-052 sale idéntica a la de v1.
+
+Pendiente (tanda 3b): NOM-001-SEMARNAT-2021 y NOM-018-STPS-2015 (los PDF traen el menú del sitio), NOM-002-SCT, NOM-054, NOM-161, listados, acuerdos y reglamentos en PDF.
+
 ## v3 (9-dic-2026)
 
 Tanda 4: leyes del Estado de Durango (Congreso del Estado, .docx y PDF). Convertidor nuevo `convertidores/congreso_durango.py`, con su prueba `pruebas/test_durango.py`.

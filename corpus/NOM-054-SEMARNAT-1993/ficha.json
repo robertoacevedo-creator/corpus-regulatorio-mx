@@ -1,0 +1,29 @@
+{
+ "clave": "NOM-054-SEMARNAT-1993",
+ "nombre": "NORMA OFICIAL MEXICANA NOM-054-SEMARNAT-1993, QUE ESTABLECE EL PROCEDIMIENTO PARA DETERMINAR LA INCOMPATIBILIDAD ENTRE DOS O MAS RESIDUOS CONSIDERADOS COMO PELIGROSOS POR LA NORMA OFICIAL MEXICANA NOM-052-ECOL-1993",
+ "tipo": "nom",
+ "ambito": "federal",
+ "fuente": {
+  "emisor": "SEMARNAT (texto con la nomenclatura actualizada; publicación original en el DOF)",
+  "url": "https://sidof.segob.gob.mx/notas/4795538",
+  "formato": "pdf"
+ },
+ "publicacion_original_dof": "1993-10-22",
+ "ultima_reforma_dof": "1993-10-22",
+ "fecha_carga": "2026-12-09",
+ "original": {
+  "archivo": "Norma Oficial Mexicana NOM-054-SEMARNAT-1993.pdf",
+  "sha256": "baed13f4b92a26d3dbf3ffbe5966b4ad7543829b876df2e31790269445d9b749",
+  "bytes": 245456
+ },
+ "convertidor": "dof_pdf",
+ "nota": "linea_fuente es el número de página del PDF",
+ "conteo": {
+  "articulos": 30,
+  "renglones": 0,
+  "registros": 38,
+  "derogados": 0,
+  "transitorios": 0,
+  "decretos": 0
+ }
+}
